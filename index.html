@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Avionic Consulting | Premium Executive Search, Recruitment & Strategic HR Partnerships</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Avionic Consulting (ACS) is a premium enterprise-grade recruitment, executive search, RPO, and strategic HR consulting firm. Serving IT, BFSI, Defense, Pharma, and infrastructure industries globally. Connect with top-tier talent today.">
+  <meta name="keywords" content="Executive Search, Strategic HR Consulting, Recruitment Process Outsourcing, RPO, Enterprise Hiring, Avionic Consulting, ACS, Talent Acquisition India, HR frameworks, BT, BOT, BOM models">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- GSAP & ScrollTrigger Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* -------------------------------------------------------------
+       1. BRAND DESIGN SYSTEM & GLOBAL STYLES
+       ------------------------------------------------------------- */
+    :root {
+      /* Theme Colors */
+      --color-bg: #faf9f6;        
+      --color-text-main: #151f1a;  
+      --color-blue: #016fb9;       
+      --color-gold: #e2c044;       
+      --color-slate-green: #36453b;
+      --color-silver: #a7a9ac;     
+      --color-card-bg: #ffffff;
+      --color-card-border: rgba(54, 69, 59, 0.15);
+      --color-glass: #ffffff;      /* Solid white background for maximum navigation visibility */
+
+      /* Typography */
+      --font-headings: 'Playfair Display', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      /* Grid & Layout Units */
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 2rem;
+      --spacing-lg: 3.5rem;
+      --spacing-xl: 6rem;
+      --border-radius-sm: 6px;
+      --border-radius-md: 16px;
+      --border-radius-lg: 28px;
+      --transition-default: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Fixed mobile view right alignment / overflow issues */
+    html, body {
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    img, svg, canvas, iframe, video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    ::selection {
+      background-color: rgba(1, 111, 185, 0.15);
+      color: var(--color-blue);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      font-weight: 400;
+      color: rgba(21, 31, 26, 0.75);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-default);
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-slate-green);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-blue);
+    }
+
+    /* Custom Lag Cursor */
+    .custom-cursor {
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--color-blue);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+      display: none;
+      will-change: transform;
+    }
+
+    .custom-cursor-dot {
+      width: 4px;
+      height: 4px;
+      background-color: var(--color-gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      display: none;
+      will-change: transform;
+    }
+
+    @media (min-width: 1024px) {
+      .custom-cursor, .custom-cursor-dot {
+        display: block;
+      }
+    }
+
+    .cursor-active {
+      width: 60px;
+      height: 60px;
+      background-color: rgba(1, 111, 185, 0.08);
+      border-color: var(--color-gold);
+    }
+
+    .cursor-active-dark {
+      width: 60px;
+      height: 60px;
+      background-color: rgba(226, 192, 68, 0.08);
+      border-color: var(--color-gold);
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--color-blue);
+      outline-offset: 4px;
+    }
+
+    /* -------------------------------------------------------------
+       2. REUSABLE COMPONENTS & UTILITIES
+       ------------------------------------------------------------- */
+    .container {
+      width: 100%;
+      max-width: 100%; /* Prevent horizontal container overflow */
+      margin: 0 auto;
+      padding: 0 6%;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 8%;
+        max-width: 1440px;
+      }
+    }
+
+    .section-header {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .section-header .tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--color-blue);
+      display: inline-block;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-family: var(--font-headings);
+      font-weight: 400;
+      color: var(--color-slate-green);
+      line-height: 1.15;
+    }
+
+    .section-header h2 span {
+      font-family: var(--font-body);
+      font-weight: 800;
+      display: block;
+      color: var(--color-text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem 2.2rem;
+      border-radius: var(--border-radius-sm);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: var(--transition-default);
+      gap: var(--spacing-sm);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background-color: var(--color-blue);
+      color: #ffffff;
+      border: 1px solid var(--color-blue);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background-color: var(--color-slate-green);
+      transition: var(--transition-default);
+      z-index: -1;
+    }
+
+    .btn-primary:hover {
+      border-color: var(--color-slate-green);
+    }
+
+    .btn-primary:hover::after {
+      height: 100%;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--color-slate-green);
+      color: var(--color-slate-green);
+      background-color: transparent;
+    }
+
+    .btn-secondary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background-color: var(--color-blue);
+      transition: var(--transition-default);
+      z-index: -1;
+    }
+
+    .btn-secondary:hover {
+      color: #ffffff;
+      border-color: var(--color-blue);
+    }
+
+    .btn-secondary:hover::after {
+      width: 100%;
+    }
+
+    /* -------------------------------------------------------------
+       3. NAVIGATION HEADER (100% High Contrast & High Visibility)
+       ------------------------------------------------------------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: var(--color-glass);
+      box-shadow: 0 8px 32px rgba(21, 31, 26, 0.12); /* Increased shadow depth */
+      border-bottom: 2px solid rgba(54, 69, 59, 0.2);  /* Stronger bottom border */
+      padding: 14px 0;
+      transition: var(--transition-default);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      padding: 0 4%;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      height: 44px;
+    }
+
+    .logo-link svg {
+      height: 100%;
+      width: auto;
+      max-width: 240px;
+    }
+
+    nav {
+      display: none;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    /* Visible on standard laptops and larger */
+    @media (min-width: 992px) {
+      nav {
+        display: flex;
+      }
+    }
+
+    .nav-item {
+      font-size: 1rem;       /* Larger size */
+      font-weight: 800;      /* Maximum bolding for visibility */
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #111111;        /* stark black color */
+      position: relative;
+      padding: 6px 0;
+      cursor: pointer;
+      opacity: 1 !important; /* Ensure they never get locked at 0 opacity */
+      transition: var(--transition-default);
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background-color: var(--color-blue);
+      transition: var(--transition-default);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--color-blue);
+    }
+
+    .nav-item.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .header-actions .btn {
+      padding: 0.8rem 1.6rem;
+      font-size: 0.75rem;
+    }
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px;
+      height: 18px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    @media (min-width: 992px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .menu-toggle span {
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-slate-green);
+      transition: var(--transition-default);
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--color-bg);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: var(--spacing-md);
+      transform: translateY(-100%);
+      transition: var(--transition-default);
+      padding: var(--spacing-lg);
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+    }
+
+    .mobile-nav-item {
+      font-size: 1.5rem;
+      font-family: var(--font-headings);
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .mobile-nav-item:hover {
+      color: var(--color-blue);
+    }
+
+    /* -------------------------------------------------------------
+       4. HERO SECTION (Fully Responsive Editorial Layout)
+       ------------------------------------------------------------- */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: var(--spacing-lg);
+      overflow: hidden;
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    .hero-mesh-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(rgba(54, 69, 59, 0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glow-bubble-1 {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(1, 111, 185, 0.06) 0%, rgba(250, 249, 246, 0) 70%);
+      top: -10%;
+      right: 20%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glow-bubble-2 {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 192, 68, 0.05) 0%, rgba(250, 249, 246, 0) 70%);
+      bottom: 5%;
+      left: 10%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: var(--spacing-lg);
+      width: 100%;
+      z-index: 2;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .hero-grid {
+        text-align: center;
+        gap: var(--spacing-md);
+      }
+      .hero-desc {
+        margin: 0 auto var(--spacing-lg) auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    .hero-content {
+      z-index: 10;
+    }
+
+    .hero-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--color-blue);
+      margin-bottom: var(--spacing-md);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 5.5vw, 4.8rem);
+      font-family: var(--font-headings);
+      line-height: 1.08;
+      font-weight: 400;
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .hero-title span {
+      font-family: var(--font-body);
+      font-weight: 800;
+      color: var(--color-text-main);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.2vw, 1.25rem);
+      color: rgba(21, 31, 26, 0.75);
+      margin-bottom: var(--spacing-lg);
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    /* Giant company logo mark (arrow only) replacing candidate pipeline board */
+    .hero-logo-mark-widget {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(245, 245, 242, 0.6) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(16px);
+      border-radius: var(--border-radius-lg);
+      box-shadow: 0 40px 80px rgba(54, 69, 59, 0.08);
+      z-index: 10;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      .hero-logo-mark-widget {
+        max-width: 420px;
+      }
+    }
+
+    .hero-logo-mark-widget svg {
+      width: 65%;
+      height: auto;
+      filter: drop-shadow(0 15px 30px rgba(1, 111, 185, 0.25));
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+
+    /* -------------------------------------------------------------
+       5. TRUST / METRICS SECTION
+       ------------------------------------------------------------- */
+    #metrics {
+      padding: var(--spacing-lg) 0;
+      border-bottom: 1px solid var(--color-card-border);
+      background-color: var(--color-card-bg);
+      z-index: 5;
+      position: relative;
+    }
+
+    .metrics-wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    @media (min-width: 768px) {
+      .metrics-wrapper {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-card {
+      text-align: center;
+      padding: var(--spacing-md) var(--spacing-sm);
+      border-right: 1px solid var(--color-card-border);
+    }
+
+    .metric-card:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: 767px) {
+      .metric-card:nth-child(even) {
+        border-right: none;
+      }
+    }
+
+    .metric-number {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--color-slate-green);
+      line-height: 1;
+      margin-bottom: var(--spacing-xs);
+      font-family: var(--font-body);
+    }
+
+    .metric-number .count-val {
+      color: var(--color-blue);
+      display: inline-block;
+    }
+
+    .metric-number span:not(.count-val) {
+      color: var(--color-slate-green);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      color: rgba(21, 31, 26, 0.6);
+    }
+
+    /* -------------------------------------------------------------
+       6. STRATEGIC ABOUT & FOUNDER'S MESSAGE
+       ------------------------------------------------------------- */
+    #about {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-xl);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+    }
+
+    .about-editorial-image {
+      position: relative;
+      background: linear-gradient(135deg, var(--color-slate-green) 0%, #1c2520 100%);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-xl) var(--spacing-lg);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 440px;
+      box-shadow: 0 40px 80px rgba(54, 69, 59, 0.12);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .about-editorial-image::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(226, 192, 68, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .about-quote {
+      font-family: var(--font-headings);
+      font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+      line-height: 1.35;
+      z-index: 2;
+    }
+
+    .about-author {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: var(--spacing-md);
+      z-index: 2;
+    }
+
+    .about-author h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-gold);
+    }
+
+    .about-author p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .about-lead {
+      font-size: 1.35rem;
+      color: var(--color-slate-green);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .about-paragraph {
+      color: rgba(21, 31, 26, 0.75);
+    }
+
+    .about-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+
+    @media (max-width: 480px) {
+      .about-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+    }
+
+    .about-list-item i {
+      color: var(--color-blue);
+      margin-top: 4px;
+    }
+
+    .about-list-item div h5 {
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      margin-bottom: 2px;
+    }
+
+    .about-list-item div p {
+      font-size: 0.8rem;
+    }
+
+    /* -------------------------------------------------------------
+       7. SERVICES SECTION REDESIGN (Elongated Glassmorphic Selection Pills)
+       ------------------------------------------------------------- */
+    #services {
+      padding: var(--spacing-xl) 0;
+      background-color: #f3f2ec;
+      border-top: 1px solid var(--color-card-border);
+      border-bottom: 1px solid var(--color-card-border);
+    }
+
+    /* Elongated Glassmorphic Category Selector (Thin Horizontal Pill) */
+    .services-selection-board {
+      display: flex;
+      flex-direction: row;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(54, 69, 59, 0.12);
+      border-radius: 50px; 
+      padding: 8px;
+      max-width: 680px;
+      margin: 0 auto var(--spacing-xl) auto;
+      box-shadow: 0 10px 30px rgba(54, 69, 59, 0.04);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 580px) {
+      .services-selection-board {
+        flex-direction: column;
+        border-radius: var(--border-radius-md);
+        padding: 10px;
+        gap: 6px;
+      }
+    }
+
+    .selector-block {
+      flex: 1;
+      padding: 12px 24px;
+      border-radius: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition-default);
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    @media (max-width: 580px) {
+      .selector-block {
+        border-radius: var(--border-radius-sm);
+        padding: 10px 16px;
+      }
+    }
+
+    .selector-block:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: none;
+    }
+
+    .selector-block.active {
+      background-color: var(--color-card-bg);
+      box-shadow: 0 10px 25px rgba(1, 111, 185, 0.12);
+      border-color: transparent;
+    }
+
+    .selector-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(1, 111, 185, 0.05);
+      color: var(--color-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition-default);
+      flex-shrink: 0;
+    }
+
+    .selector-block.active .selector-icon {
+      background-color: var(--color-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(1, 111, 185, 0.25);
+    }
+
+    .selector-text h3 {
+      font-size: 0.95rem; /* Elongated, slender typography */
+      color: var(--color-slate-green);
+      font-weight: 800;
+      margin-bottom: 0;
+    }
+
+    .selector-text p {
+      display: none; /* Removed paragraph description to fit elongated horizontal tab design */
+    }
+
+    /* Stagger fade reveal container */
+    .services-display-group {
+      display: none;
+      opacity: 0;
+      transform: translateY(15px);
+      width: 100%;
+    }
+
+    .services-display-group.active {
+      display: block;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--color-card-bg);
+      border: 1px solid rgba(54, 69, 59, 0.15);
+      border-radius: var(--border-radius-md);
+      padding: var(--spacing-lg) var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 340px;
+      transition: var(--transition-default);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+      width: 100%;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background-color: var(--color-blue);
+      transition: var(--transition-default);
+    }
+
+    .service-card:hover {
+      box-shadow: 0 30px 60px rgba(54, 69, 59, 0.08);
+      border-color: rgba(1, 111, 185, 0.35);
+      transform: translateY(-6px);
+    }
+
+    .service-card:hover::before {
+      width: 100%;
+    }
+
+    .service-card-top .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--border-radius-sm);
+      background-color: rgba(1, 111, 185, 0.05);
+      color: var(--color-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: var(--spacing-md);
+      transition: var(--transition-default);
+    }
+
+    .service-card:hover .service-icon {
+      background-color: var(--color-blue);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(1, 111, 185, 0.2);
+    }
+
+    .service-card-top h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .service-card-top p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(21, 31, 26, 0.7);
+    }
+
+    .service-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(54, 69, 59, 0.1);
+      padding-top: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+
+    .service-card-number {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: rgba(167, 169, 172, 0.4);
+    }
+
+    .service-card-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-slate-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-default);
+    }
+
+    .service-card-link i {
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .service-card-link {
+      color: var(--color-blue);
+    }
+
+    .service-card:hover .service-card-link i {
+      transform: translateX(4px);
+    }
+
+    /* Master layout card for strategic HR consulting full width placement */
+    .shared-service-full-card {
+      grid-column: 1 / -1;
+      background-color: var(--color-card-bg);
+      border: 1px solid rgba(54, 69, 59, 0.15);
+      border-radius: var(--border-radius-md);
+      padding: var(--spacing-lg) var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-default);
+      margin-top: var(--spacing-md);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+      width: 100%;
+    }
+
+    .shared-service-full-card:hover {
+      box-shadow: 0 30px 60px rgba(54, 69, 59, 0.08);
+      border-color: rgba(1, 111, 185, 0.35);
+      transform: translateY(-4px);
+    }
+
+    /* -------------------------------------------------------------
+       8. SECTORS WE SERVE
+       ------------------------------------------------------------- */
+    #sectors {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--color-slate-green);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #sectors::before {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #sectors .section-header .tag {
+      color: var(--color-gold);
+    }
+
+    #sectors .section-header h2 {
+      color: #ffffff;
+    }
+
+    #sectors .section-header h2 span {
+      color: var(--color-gold);
+    }
+
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    @media (min-width: 768px) {
+      .sectors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .sectors-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .sector-card {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius-md);
+      padding: var(--spacing-lg) var(--spacing-md);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-default);
+    }
+
+    .sector-card i {
+      font-size: 2.2rem;
+      color: var(--color-gold);
+      margin-bottom: var(--spacing-md);
+      transition: var(--transition-default);
+    }
+
+    .sector-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .sector-card p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
+      transition: var(--transition-default);
+    }
+
+    .sector-card:hover {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: var(--color-text-main);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      transform: translateY(-8px);
+    }
+
+    .sector-card:hover i {
+      color: var(--color-blue);
+      transform: scale(1.1);
+    }
+
+    .sector-card:hover p {
+      color: rgba(21, 31, 26, 0.7);
+    }
+
+    /* -------------------------------------------------------------
+       9. RECRUITMENT PROCESS TIMELINE (Aligned & Responsive)
+       ------------------------------------------------------------- */
+    #process {
+      padding: var(--spacing-xl) 0;
+      background-color: #fdfdfc;
+      overflow: hidden;
+    }
+
+    .process-timeline-outer {
+      position: relative;
+      margin-top: var(--spacing-xl);
+      padding: var(--spacing-md) 0;
+      width: 100%;
+    }
+
+    .process-timeline-line {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--color-card-border);
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    .process-timeline-progress {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(to right, var(--color-blue), var(--color-gold));
+      border-radius: 2px;
+      z-index: 2;
+      will-change: width, height;
+    }
+
+    .process-timeline-inner {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      z-index: 3;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+    }
+
+    @media (min-width: 900px) {
+      .process-timeline-inner {
+        flex-direction: row;
+        gap: 0;
+      }
+    }
+
+    .process-node {
+      flex: 1;
+      text-align: left;
+      position: relative;
+      padding-top: var(--spacing-lg);
+      opacity: 0.5;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .process-node {
+        padding: 0 var(--spacing-sm);
+        padding-top: var(--spacing-lg);
+      }
+    }
+
+    .process-node.active {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+
+    .process-dot {
+      width: 24px;
+      height: 24px;
+      background: #ffffff;
+      border: 4px solid var(--color-silver);
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; 
+      left: 0;
+      z-index: 10;
+      transition: var(--transition-default);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (min-width: 900px) {
+      .process-dot {
+        left: 5%;
+      }
+    }
+
+    .process-node.active .process-dot {
+      border-color: var(--color-blue);
+      background-color: var(--color-gold);
+      transform: scale(1.25);
+      box-shadow: 0 0 15px rgba(1, 111, 185, 0.4);
+    }
+
+    .process-step {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--color-blue);
+      letter-spacing: 0.1em;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .process-node h3 {
+      font-size: 1.15rem;
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .process-node p {
+      font-size: 0.8rem;
+      max-width: 260px;
+    }
+
+    /* Mobile Timeline Alignment Fix (Strictly Vertical Process Flow) */
+    @media (max-width: 899px) {
+      .process-timeline-line {
+        top: 0;
+        left: 12px;
+        width: 4px;
+        height: 100%;
+      }
+      .process-timeline-progress {
+        top: 0;
+        left: 12px;
+        width: 4px;
+        height: 0%;
+      }
+      .process-node {
+        padding-top: 0;
+        padding-left: 45px;
+        text-align: left;
+      }
+      .process-dot {
+        top: 0;
+        left: 2px; 
+      }
+    }
+
+    /* -------------------------------------------------------------
+       10. AVIONIC'S HISTORY TIMELINE ("Map Dotted Line" Redesign)
+       ------------------------------------------------------------- */
+    #history {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--color-bg);
+      position: relative;
+    }
+
+    .history-timeline-container {
+      position: relative;
+      margin-top: var(--spacing-lg);
+      padding: var(--spacing-md) 0;
+      width: 100%;
+    }
+
+    /* Map Dotted spine line */
+    .history-spine {
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 2px;
+      height: 100%;
+      border-left: 2px dashed rgba(54, 69, 59, 0.25);
+      z-index: 1;
+    }
+
+    .history-spine-progress {
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 2px;
+      height: 0%;
+      border-left: 2px dashed var(--color-blue);
+      z-index: 2;
+      will-change: height;
+    }
+
+    @media (min-width: 900px) {
+      .history-spine, .history-spine-progress {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .history-milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md); 
+      position: relative;
+      z-index: 3;
+      width: 100%;
+    }
+
+    .history-milestone-item {
+      display: flex;
+      position: relative;
+      width: 100%;
+      flex-direction: column;
+      padding-left: 50px;
+    }
+
+    @media (min-width: 900px) {
+      .history-milestone-item {
+        width: 50%;
+        padding-left: 0;
+      }
+      
+      .history-milestone-item.left {
+        align-self: flex-start;
+        align-items: flex-end;
+        padding-right: var(--spacing-lg);
+      }
+
+      .history-milestone-item.right {
+        align-self: flex-end;
+        align-items: flex-start;
+        padding-left: var(--spacing-lg);
+      }
+    }
+
+    /* Milestone Spine Dots (Map pin nodes) */
+    .history-milestone-dot {
+      width: 20px;
+      height: 20px;
+      background: #ffffff;
+      border: 4px solid var(--color-silver);
+      border-radius: 50%;
+      position: absolute;
+      top: 10px;
+      left: 11px; 
+      z-index: 10;
+      transition: var(--transition-default);
+    }
+
+    @media (min-width: 900px) {
+      .history-milestone-dot {
+        left: auto;
+      }
+      .history-milestone-item.left .history-milestone-dot {
+        right: -10px;
+      }
+      .history-milestone-item.right .history-milestone-dot {
+        left: -10px;
+      }
+    }
+
+    .history-milestone-item.active .history-milestone-dot {
+      border-color: var(--color-blue);
+      background-color: var(--color-gold);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px rgba(226, 192, 68, 0.45);
+    }
+
+    /* Small/Space-Efficient Milestone Cards */
+    .history-block-card {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.2rem; 
+      box-shadow: 0 10px 25px rgba(21, 31, 26, 0.02);
+      max-width: 440px;
+      width: 100%;
+      transition: var(--transition-default);
+      opacity: 0.6;
+      transform: translateY(15px);
+    }
+
+    .history-milestone-item.active .history-block-card {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(1, 111, 185, 0.3);
+      box-shadow: 0 15px 35px rgba(54, 69, 59, 0.05);
+    }
+
+    .history-year-tag {
+      background-color: var(--color-gold);
+      color: var(--color-text-main);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: var(--border-radius-sm);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .history-block-card h4 {
+      font-size: 1rem;
+      color: var(--color-slate-green);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .history-summary-callout {
+      background-color: #d2e4f5; 
+      border-radius: var(--border-radius-md);
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-lg); 
+      border: 1px solid rgba(1, 111, 185, 0.15);
+      width: 100%;
+    }
+
+    .history-summary-callout i {
+      color: var(--color-blue);
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .history-summary-callout p {
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+      color: var(--color-text-main);
+      line-height: 1.4;
+    }
+
+    /* -------------------------------------------------------------
+       11. WHY CHOOSE US
+       ------------------------------------------------------------- */
+    #why-us {
+      padding: var(--spacing-xl) 0;
+      background-color: #f3f2ec;
+    }
+
+    .why-us-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    @media (min-width: 1024px) {
+      .why-us-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .why-card {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--border-radius-md);
+      padding: var(--spacing-lg) var(--spacing-md);
+      transition: var(--transition-default);
+    }
+
+    .why-card:hover {
+      box-shadow: 0 30px 60px rgba(54, 69, 59, 0.06);
+      transform: translateY(-5px);
+    }
+
+    .why-card h4 {
+      font-size: 1.25rem;
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .why-card h4 i {
+      color: var(--color-blue);
+    }
+
+    .why-card p {
+      font-size: 0.85rem;
+    }
+
+    /* -------------------------------------------------------------
+       12. TESTIMONIALS SLIDER & CONTINUOUS 3-LINE LOGO MARQUEE
+       ------------------------------------------------------------- */
+    #testimonials {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--color-bg);
+      overflow: hidden;
+    }
+
+    .testimonials-viewport {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      min-height: 240px;
+      margin-top: var(--spacing-xl);
+    }
+
+    .testimonial-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transform: translateX(30px);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .testimonial-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+      transform: translateX(0);
+    }
+
+    .testimonial-slide blockquote {
+      font-family: var(--font-headings);
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      line-height: 1.4;
+      font-style: italic;
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .testimonial-author h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .testimonial-author p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-blue);
+    }
+
+    .testimonial-nav-arrows {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+
+    /* 3-Line Hardware Accelerated Endless Scrolling Marquee */
+    .marquee-container {
+      margin-top: var(--spacing-xl);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      width: 100%;
+      overflow: hidden;
+      padding: var(--spacing-md) 0;
+      position: relative;
+    }
+
+    .marquee-container::before, .marquee-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 15%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .marquee-container::before {
+      left: 0;
+      background: linear-gradient(to right, var(--color-bg), transparent);
+    }
+
+    .marquee-container::after {
+      right: 0;
+      background: linear-gradient(to left, var(--color-bg), transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2rem;
+      will-change: transform;
+    }
+
+    .marquee-item {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(54, 69, 59, 0.1);
+      border-radius: var(--border-radius-sm);
+      padding: 14px 28px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-slate-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      white-space: nowrap;
+    }
+
+    .marquee-item i {
+      color: var(--color-blue);
+      font-size: 0.95rem;
+    }
+
+    .scroll-left {
+      animation: marqueeLeft 28s linear infinite;
+    }
+
+    .scroll-right {
+      animation: marqueeRight 28s linear infinite;
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-33.333%, 0, 0); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-33.333%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* -------------------------------------------------------------
+       13. LEAD PORTAL / INQUIRY FORM
+       ------------------------------------------------------------- */
+    #contact {
+      padding: var(--spacing-xl) 0;
+      background-color: #f3f2ec;
+      border-top: 1px solid var(--color-card-border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-xl);
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 0.8fr 1.2fr;
+      }
+    }
+
+    .contact-info-panel {
+      background-color: var(--color-slate-green);
+      color: #ffffff;
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-lg) var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 540px;
+      width: 100%;
+    }
+
+    .info-top h3 {
+      font-family: var(--font-headings);
+      font-weight: 400;
+      font-size: 2.2rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .info-top p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .method-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+    }
+
+    .method-item i {
+      color: var(--color-gold);
+      font-size: 1.2rem;
+      margin-top: 4px;
+    }
+
+    .method-item div h5 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .method-item div p {
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .method-item div a:hover {
+      color: var(--color-gold);
+    }
+
+    .info-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: var(--spacing-md);
+    }
+
+    .info-bottom h5 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gold);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .info-social-links {
+      display: flex;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.9rem;
+      transition: var(--transition-default);
+    }
+
+    .social-btn:hover {
+      background-color: var(--color-gold);
+      border-color: var(--color-gold);
+      color: var(--color-text-main);
+      transform: translateY(-3px);
+    }
+
+    .inquiry-form-container {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-lg) var(--spacing-md);
+      box-shadow: 0 30px 60px rgba(54, 69, 59, 0.04);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: var(--spacing-md);
+      width: 100%;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+      width: 100%;
+    }
+
+    @media (min-width: 600px) {
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 1.1rem var(--spacing-sm);
+      border-bottom: 2px solid var(--color-card-border);
+      font-size: 0.95rem;
+      color: var(--color-text-main);
+      transition: var(--transition-default);
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    .form-group label {
+      position: absolute;
+      top: 1.1rem;
+      left: var(--spacing-sm);
+      font-size: 0.95rem;
+      color: rgba(21, 31, 26, 0.5);
+      pointer-events: none;
+      transition: var(--transition-default);
+    }
+
+    .form-group input:focus ~ label,
+    .form-group input:not(:placeholder-shown) ~ label,
+    .form-group select:focus ~ label,
+    .form-group select:valid ~ label,
+    .form-group textarea:focus ~ label,
+    .form-group textarea:not(:placeholder-shown) ~ label {
+      top: -0.5rem;
+      left: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-blue);
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-bottom-color: var(--color-blue);
+    }
+
+    .form-group .error-msg {
+      font-size: 0.75rem;
+      color: #d93838;
+      display: none;
+      margin-top: 4px;
+    }
+
+    .form-group.invalid input, .form-group.invalid select, .form-group.invalid textarea {
+      border-bottom-color: #d93838;
+    }
+
+    .form-group.invalid .error-msg {
+      display: block;
+    }
+
+    .form-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(250, 249, 246, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-default);
+    }
+
+    .form-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(1, 111, 185, 0.1);
+      border-top-color: var(--color-blue);
+      border-radius: 50%;
+      animation: spin 1s infinite linear;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: rgba(226, 192, 68, 0.1);
+      color: var(--color-slate-green);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .form-overlay h3 {
+      font-family: var(--font-headings);
+      font-size: 1.8rem;
+      color: var(--color-slate-green);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .form-overlay p {
+      font-size: 0.9rem;
+      max-width: 80%;
+      text-align: center;
+    }
+
+    /* -------------------------------------------------------------
+       14. FOOTER
+       ------------------------------------------------------------- */
+    footer {
+      background-color: var(--color-text-main);
+      color: #ffffff;
+      padding: var(--spacing-xl) 0 var(--spacing-md) 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand svg {
+      height: 40px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .footer-brand svg .cls-2 {
+      fill: #ffffff;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      max-width: 320px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .footer-links h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gold);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .footer-links ul li a {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer-links ul li a:hover {
+      color: var(--color-gold);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+      }
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--color-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+  <!-- -------------------------------------------------------------
+       NAVIGATION HEADER
+       ------------------------------------------------------------- -->
+  <header id="site-header">
+    <div class="nav-container">
+      <a href="#hero" class="logo-link hover-active" aria-label="Avionic Consulting Home">
+        <!-- SVG Logo Inlined and Scaled -->
+        <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 861.66 238.75">
+          <defs>
+            <style>
+              .cls-1 { fill: none; stroke: #a7a9ac; stroke-miterlimit: 10; }
+              .cls-2 { fill: #36453b; }
+              .cls-3 { fill: #016fb9; }
+              .cls-4 { fill: #e2c044; }
+            </style>
+          </defs>
+          <g id="Layer_1-2" data-name="Layer 1">
+            <path class="cls-4" d="M284.88,223.97c1.78,0,3.32-.28,4.61-.85,1.29-.57,2.63-1.47,4.04-2.71l3.34,3.23c-3.25,3.39-7.19,5.09-11.83,5.09s-8.49-1.41-11.55-4.22c-3.06-2.81-4.59-6.38-4.59-10.68s1.56-7.89,4.68-10.76c3.12-2.87,7.05-4.31,11.81-4.31s8.73,1.66,11.92,4.97l-3.29,3.39c-1.46-1.32-2.85-2.25-4.15-2.77-1.3-.52-2.83-.79-4.59-.79-3.1,0-5.71.95-7.81,2.84-2.11,1.89-3.16,4.3-3.16,7.24s1.05,5.4,3.14,7.37c2.09,1.97,4.57,2.96,7.44,2.96Z"/>
+            <path class="cls-4" d="M330.58,225.44c-2.34,2.19-5.27,3.29-8.78,3.29s-6.44-1.1-8.78-3.29c-2.34-2.19-3.51-4.88-3.51-8.05s1.17-5.86,3.51-8.05c2.34-2.19,5.27-3.29,8.78-3.29s6.44,1.1,8.78,3.29c2.34,2.19,3.51,4.88,3.51,8.05s-1.17,5.86-3.51,8.05ZM316.51,222.58c1.39,1.34,3.15,2.01,5.29,2.01s3.9-.67,5.29-2.01c1.39-1.34,2.09-3.07,2.09-5.19s-.7-3.86-2.09-5.2c-1.39-1.34-3.15-2.01-5.29-2.01s-3.9.67-5.29,2.01c-1.39,1.34-2.08,3.07-2.08,5.2s.69,3.86,2.08,5.19Z"/>
+            <path class="cls-4" d="M353.81,216.48v11.92h-4.92v-22.02h4.92v4.02c.79-1.35,1.88-2.42,3.27-3.19,1.39-.77,2.89-1.16,4.5-1.16,2.63,0,4.76.76,6.39,2.28,1.62,1.52,2.44,3.71,2.44,6.58v13.5h-4.92v-12.09c0-4.06-1.78-6.09-5.36-6.09-1.7,0-3.18.53-4.43,1.59-1.26,1.06-1.89,2.62-1.89,4.66Z"/>
+            <path class="cls-4" d="M391.39,216.48v11.92h-4.92v-22.02h4.92v4.02c.79-1.35,1.88-2.42,3.27-3.19,1.39-.77,2.89-1.16,4.5-1.16,2.63,0,4.76.76,6.39,2.28,1.62,1.52,2.44,3.71,2.44,6.58v13.5h-4.92v-12.09c0-4.06-1.78-6.09-5.36-6.09-1.7,0-3.18.53-4.43,1.59-1.26,1.06-1.89,2.62-1.89,4.66Z"/>
+            <path class="cls-4" d="M445.78,219.42h-18.31c.12,1.6.89,2.89,2.33,3.87,1.43.98,3.07,1.47,4.92,1.47,2.93,0,5.15-.87,6.67-2.61l2.81,2.9c-2.52,2.46-5.8,3.68-9.83,3.68-3.28,0-6.07-1.03-8.36-3.08-2.3-2.06-3.45-4.82-3.45-8.28s1.17-6.22,3.51-8.26c2.34-2.04,5.1-3.06,8.28-3.06s5.88.9,8.1,2.71,3.34,4.3,3.34,7.47v3.19ZM427.47,215.77h13.39c0-1.85-.61-3.27-1.84-4.26-1.23-.99-2.74-1.49-4.54-1.49s-3.42.52-4.85,1.55c-1.43,1.04-2.15,2.44-2.15,4.2Z"/>
+            <path class="cls-4" d="M470.76,228.73c-3.25,0-6.04-1.04-8.38-3.13-2.34-2.08-3.51-4.81-3.51-8.18s1.22-6.11,3.67-8.22c2.44-2.11,5.42-3.17,8.93-3.17s6.48,1.15,8.91,3.44l-2.9,3.35c-2.02-1.66-4.05-2.48-6.1-2.48s-3.83.64-5.33,1.92c-1.51,1.28-2.26,2.94-2.26,4.97s.75,3.75,2.24,5.15c1.49,1.41,3.33,2.11,5.51,2.11s4.24-.94,6.17-2.81l2.9,2.98c-2.84,2.71-6.12,4.06-9.83,4.06Z"/>
+            <path class="cls-4" d="M500.97,210.1v11.18c0,1.05.29,1.88.88,2.5.59.62,1.41.93,2.46.93s2.06-.48,3.03-1.45l2.02,3.27c-1.73,1.46-3.64,2.19-5.73,2.19s-3.88-.68-5.36-2.05c-1.48-1.37-2.22-3.21-2.22-5.53v-11.05h-2.94v-3.73h2.94v-6.91h4.92v6.91h6.15v3.73h-6.15Z"/>
+            <path class="cls-4" d="M522.78,201.99c-.61-.58-.92-1.27-.92-2.07s.31-1.49.92-2.07c.61-.58,1.35-.87,2.19-.87s1.58.29,2.2.87c.61.58.92,1.27.92,2.07s-.31,1.49-.92,2.07-1.35.87-2.2.87-1.58-.29-2.19-.87ZM527.39,228.4h-4.92v-22.02h4.92v22.02Z"/>
+            <path class="cls-4" d="M548.64,216.48v11.92h-4.92v-22.02h4.92v4.02c.79-1.35,1.88-2.42,3.27-3.19,1.39-.77,2.89-1.16,4.5-1.16,2.63,0,4.76.76,6.39,2.28,1.62,1.52,2.44,3.71,2.44,6.58v13.5h-4.92v-12.09c0-4.06-1.78-6.09-5.36-6.09-1.7,0-3.18.53-4.43,1.59-1.26,1.06-1.89,2.62-1.89,4.66Z"/>
+            <path class="cls-4" d="M602.9,206.38v19.21c0,3.89-1.12,6.81-3.36,8.76-2.24,1.95-5.11,2.92-8.63,2.92s-6.69-1.04-9.53-3.11l2.33-3.52c2.28,1.63,4.59,2.44,6.91,2.44s4.17-.57,5.53-1.7,2.04-2.94,2.04-5.42v-2.82c-.73,1.3-1.78,2.33-3.14,3.11-1.36.77-2.89,1.16-4.59,1.16-3.1,0-5.65-1.02-7.64-3.06-1.99-2.04-2.98-4.58-2.98-7.62s.99-5.57,2.98-7.62c1.99-2.04,4.53-3.06,7.62-3.06s5.6,1.2,7.53,3.6v-3.27h4.92ZM584.69,216.54c0,1.81.59,3.37,1.78,4.68,1.19,1.31,2.78,1.97,4.79,1.97s3.63-.63,4.87-1.9c1.24-1.27,1.87-2.85,1.87-4.74s-.63-3.49-1.89-4.8-2.88-1.97-4.87-1.97-3.58.68-4.76,2.03c-1.18,1.35-1.78,2.93-1.78,4.74Z"/>
+            <path class="cls-4" d="M655.19,223.97c1.78,0,3.32-.28,4.61-.85,1.29-.57,2.63-1.47,4.04-2.71l3.34,3.23c-3.25,3.39-7.19,5.09-11.83,5.09s-8.49-1.41-11.55-4.22c-3.06-2.81-4.59-6.38-4.59-10.68s1.56-7.89,4.68-10.76c3.12-2.87,7.05-4.31,11.81-4.31s8.73,1.66,11.92,4.97l-3.29,3.39c-1.46-1.32-2.85-2.25-4.15-2.77-1.3-.52-2.83-.79-4.59-.79-3.1,0-5.71.95-7.81,2.84-2.11,1.89-3.16,4.3-3.16,7.24s1.05,5.4,3.14,7.37c2.09,1.97,4.57,2.96,7.44,2.96Z"/>
+            <path class="cls-4" d="M700.94,228.4h-4.48v-2.94c-1.93,2.18-4.52,3.27-7.77,3.27-2.43,0-4.44-.65-6.04-1.95-1.59-1.3-2.39-3.03-2.39-5.19s.85-3.79,2.55-4.86c1.7-1.08,4-1.61,6.89-1.61h6.37v-.83c0-2.92-1.73-4.39-5.18-4.39-2.17,0-4.42.75-6.76,2.24l-2.2-2.9c2.84-2.13,6.06-3.19,9.66-3.19,2.75,0,5,.66,6.74,1.97,1.74,1.31,2.61,3.37,2.61,6.19v14.2ZM696.02,220.2v-1.86h-5.53c-3.54,0-5.31,1.05-5.31,3.15,0,1.08.44,1.9,1.32,2.46.88.57,2.1.85,3.67.85s2.93-.41,4.11-1.24c1.17-.83,1.76-1.95,1.76-3.35Z"/>
+            <path class="cls-4" d="M729.25,210.72c-2.43,0-4.26.75-5.49,2.24-1.23,1.49-1.84,3.49-1.84,6v9.44h-4.92v-22.02h4.92v4.43c.79-1.38,1.87-2.51,3.23-3.39s2.8-1.34,4.32-1.37l.04,4.68h-.26Z"/>
+            <path class="cls-4" d="M765.38,219.42h-18.31c.12,1.6.89,2.89,2.33,3.87,1.43.98,3.07,1.47,4.92,1.47,2.93,0,5.15-.87,6.67-2.61l2.81,2.9c-2.52,2.46-5.8,3.68-9.83,3.68-3.28,0-6.07-1.03-8.36-3.08-2.3-2.06-3.45-4.82-3.45-8.28s1.17-6.22,3.51-8.26c2.34-2.04,5.1-3.06,8.28-3.06s5.88.9,8.1,2.71,3.34,4.3,3.34,7.47v3.19ZM747.08,215.77h13.39c0-1.85-.61-3.27-1.84-4.26-1.23-.99-2.74-1.49-4.54-1.49s-3.42.52-4.85,1.55c-1.43,1.04-2.15,2.44-2.15,4.2Z"/>
+            <path class="cls-4" d="M801.74,219.42h-18.31c.12,1.6.89,2.89,2.33,3.87,1.43.98,3.07,1.47,4.92,1.47,2.93,0,5.15-.87,6.67-2.61l2.81,2.9c-2.52,2.46-5.8,3.68-9.83,3.68-3.28,0-6.07-1.03-8.36-3.08-2.3-2.06-3.45-4.82-3.45-8.28s1.17-6.22,3.51-8.26c2.34-2.04,5.1-3.06,8.28-3.06s5.88.9,8.1,2.71,3.34,4.3,3.34,7.47v3.19ZM783.43,215.77h13.39c0-1.85-.61-3.27-1.84-4.26-1.23-.99-2.74-1.49-4.54-1.49s-3.42.52-4.85,1.55c-1.43,1.04-2.15,2.44-2.15,4.2Z"/>
+            <path class="cls-4" d="M828.6,210.72c-2.43,0-4.26.75-5.49,2.24-1.23,1.49-1.84,3.49-1.84,6v9.44h-4.92v-22.02h4.92v4.43c.79-1.38,1.87-2.51,3.23-3.39s2.8-1.34,4.32-1.37l.04,4.68h-.26Z"/>
+            <path class="cls-4" d="M859.64,221.82c0,2.1-.81,3.77-2.41,5.03-1.61,1.26-3.67,1.88-6.19,1.88-1.7,0-3.46-.29-5.29-.87-1.83-.58-3.45-1.39-4.85-2.44l2.37-3.6c2.72,1.93,5.36,2.9,7.9,2.9,1.11,0,1.99-.24,2.63-.72.64-.48.97-1.1.97-1.84,0-1.1-1.55-2.1-4.65-2.98-.23-.08-.41-.14-.53-.16-4.86-1.24-7.29-3.31-7.29-6.21,0-2.04.84-3.68,2.53-4.91,1.68-1.23,3.87-1.84,6.56-1.84s5.24.75,7.64,2.24l-1.84,3.44c-1.9-1.19-3.97-1.78-6.19-1.78-1.17,0-2.12.2-2.85.6-.73.4-1.1,1-1.1,1.8,0,.72.38,1.24,1.14,1.57.53.25,1.27.48,2.22.7.95.22,1.79.44,2.52.66.73.22,1.44.47,2.13.74.69.28,1.43.66,2.22,1.16,1.58.99,2.37,2.54,2.37,4.64Z"/>
+            <path class="cls-3" d="M306.94.94h19.09l40.32,94.76h-21.64l-8.6-21.1h-39.78l-8.6,21.1h-21.1L306.94.94ZM328.71,56.32l-12.5-30.51-12.5,30.51h25Z"/>
+            <path class="cls-3" d="M359.36,1.61h22.85l24.6,66.26L431.4,1.61h22.31l-38.04,94.76h-18.28L359.36,1.61Z"/>
+            <path class="cls-3" d="M469.18,1.61h20.7v94.08h-20.7V1.61Z"/>
+            <path class="cls-3" d="M509.23,48.92v-.27c0-26.75,21.1-48.65,50.13-48.65s49.86,21.64,49.86,48.39v.27c0,26.75-21.1,48.65-50.13,48.65s-49.86-21.64-49.86-48.39ZM587.59,48.92v-.27c0-16.13-11.83-29.57-28.49-29.57s-28.23,13.17-28.23,29.3v.27c0,16.13,11.83,29.57,28.49,29.57s28.23-13.17,28.23-29.3Z"/>
+            <path class="cls-3" d="M627.65,1.61h19.09l44.08,57.93V1.61h20.43v94.08h-17.61l-45.56-59.81v59.81h-20.43V1.61Z"/>
+            <path class="cls-3" d="M734.78,1.61h20.7v94.08h-20.7V1.61Z"/>
+            <path class="cls-3" d="M774.83,48.92v-.27c0-26.75,20.16-48.65,49.06-48.65,17.74,0,28.36,5.91,37.1,14.52l-13.17,15.19c-7.26-6.59-14.65-10.62-24.06-10.62-15.86,0-27.28,13.17-27.28,29.3v.27c0,16.13,11.16,29.57,27.28,29.57,10.75,0,17.34-4.3,24.73-11.02l13.17,13.31c-9.68,10.35-20.43,16.8-38.57,16.8-27.69,0-48.25-21.37-48.25-48.39Z"/>
+            <path class="cls-4" d="M126.93,57.34h52.04c0,14.37-5.82,27.38-15.22,36.81l-36.81-36.81Z"/>
+            <path class="cls-4" d="M126.93,57.37h-52.04c0-14.37,5.82-27.38,15.22-36.81l36.81,36.81Z"/>
+            <path class="cls-2" d="M127.03,58.04v179.55c-49.58,0-94.49-20.07-127.03-52.53l72.57-72.57,54.46-54.46Z"/>
+            <path class="cls-4" d="M126.93,58.31V6.27c14.37,0,27.38,5.82,36.81,15.22l-36.81,36.81Z"/>
+            <path class="cls-3" d="M163.63,58.04v179.55c-49.58,0-94.49-20.07-127.03-52.53l72.57-72.57,54.46-54.46Z"/>
+            <line class="cls-1" x1="221.18" y1="5.12" x2="221.18" y2="238.75"/>
+            <line class="cls-1" x1="266.62" y1="188.05" x2="861.66" y2="188.05"/>
+            <g>
+              <path class="cls-2" d="M295.11,164.31c5.37,0,9.75-2.12,13.16-6.37l7,7.21c-5.55,6.25-12.1,9.38-19.64,9.38s-13.74-2.38-18.62-7.14c-4.88-4.76-7.31-10.77-7.31-18.03s2.49-13.31,7.46-18.16,11.05-7.28,18.23-7.28c8.03,0,14.75,3.06,20.16,9.17l-6.79,7.7c-3.45-4.29-7.75-6.44-12.88-6.44-4.11,0-7.62,1.34-10.54,4.03-2.92,2.68-4.38,6.3-4.38,10.85s1.38,8.2,4.13,10.96c2.75,2.75,6.09,4.13,10.01,4.13Z"/>
+              <path class="cls-2" d="M377.29,167.21c-4.95,4.83-11.04,7.25-18.27,7.25s-13.32-2.42-18.27-7.25-7.42-10.84-7.42-18.03,2.47-13.19,7.42-18.02,11.04-7.25,18.27-7.25,13.32,2.42,18.27,7.25,7.42,10.84,7.42,18.02-2.47,13.2-7.42,18.03ZM373.58,149.22c0-4.36-1.4-8.08-4.2-11.17-2.8-3.08-6.24-4.62-10.32-4.62s-7.53,1.54-10.33,4.62-4.2,6.8-4.2,11.17,1.4,8.07,4.2,11.13c2.8,3.06,6.24,4.58,10.33,4.58s7.52-1.53,10.32-4.58c2.8-3.06,4.2-6.77,4.2-11.13Z"/>
+              <path class="cls-2" d="M441.48,125.04h10.92v48.93h-10.92l-23.31-30.66v30.66h-10.92v-48.93h10.22l24.01,31.5v-31.5Z"/>
+              <path class="cls-2" d="M489.18,134.8c-1.05.86-1.58,2.01-1.58,3.43s.64,2.56,1.93,3.4c1.28.84,4.25,1.83,8.89,2.97,4.64,1.14,8.25,2.86,10.81,5.15,2.57,2.29,3.85,5.62,3.85,10.01s-1.65,7.95-4.94,10.67c-3.29,2.73-7.62,4.09-12.98,4.09-7.75,0-14.72-2.87-20.93-8.61l6.51-7.98c5.27,4.62,10.15,6.93,14.63,6.93,2.01,0,3.58-.43,4.72-1.29s1.71-2.03,1.71-3.5-.61-2.64-1.82-3.5c-1.21-.86-3.62-1.74-7.21-2.62-5.69-1.35-9.86-3.12-12.5-5.29-2.64-2.17-3.96-5.58-3.96-10.22s1.67-8.22,5-10.74c3.34-2.52,7.5-3.78,12.5-3.78,3.27,0,6.53.56,9.8,1.68,3.27,1.12,6.11,2.71,8.54,4.76l-5.53,7.98c-4.25-3.22-8.63-4.83-13.16-4.83-1.82,0-3.25.43-4.3,1.29Z"/>
+              <path class="cls-2" d="M548.64,161.33c1.82,2.26,4.27,3.39,7.35,3.39s5.52-1.13,7.31-3.39c1.8-2.26,2.7-5.36,2.7-9.28v-27.02h10.92v27.37c0,7.09-1.96,12.54-5.88,16.34-3.92,3.8-8.94,5.71-15.05,5.71s-11.14-1.91-15.08-5.74c-3.94-3.83-5.92-9.26-5.92-16.31v-27.37h10.92v27.02c0,3.92.91,7.01,2.73,9.28Z"/>
+              <path class="cls-2" d="M601.56,173.97v-48.93h10.92v39.2h20.86v9.73h-31.78Z"/>
+              <path class="cls-2" d="M671,134.49v39.48h-10.92v-39.48h-13.86v-9.45h38.64v9.45h-13.86Z"/>
+              <path class="cls-2" d="M706.14,125.04h10.92v48.93h-10.92v-48.93Z"/>
+              <path class="cls-2" d="M776.63,125.04h10.92v48.93h-10.92l-23.31-30.66v30.66h-10.92v-48.93h10.22l24.01,31.5v-31.5Z"/>
+              <path class="cls-2" d="M844.67,149.05h10.99v17.36c-4.85,5.41-11.57,8.12-20.16,8.12-7.19,0-13.22-2.38-18.09-7.14-4.88-4.76-7.32-10.77-7.32-18.03s2.49-13.31,7.46-18.16,10.97-7.28,17.99-7.28,13.12,2.31,18.3,6.93l-5.67,8.19c-2.19-1.91-4.21-3.23-6.05-3.96-1.84-.72-3.84-1.08-5.99-1.08-4.15,0-7.65,1.41-10.5,4.23-2.85,2.82-4.27,6.54-4.27,11.17s1.37,8.32,4.09,11.1c2.73,2.78,5.99,4.17,9.76,4.17s6.93-.72,9.45-2.17v-13.44Z"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <nav role="navigation" id="main-nav">
+        <a data-target="hero" class="nav-item active">Home</a>
+        <a data-target="about" class="nav-item">About</a>
+        <a data-target="services" class="nav-item">Services</a>
+        <a data-target="sectors" class="nav-item">Sectors</a>
+        <a data-target="process" class="nav-item">Process</a>
+        <a data-target="history" class="nav-item">History</a>
+        <a data-target="why-us" class="nav-item">Why ACS</a>
+        <a data-target="testimonials" class="nav-item">Endorsements</a>
+      </nav>
+
+      <!-- CTA and Hamburger -->
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary hover-active" id="nav-cta-btn">Consultation</a>
+        <div class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" role="button" tabindex="0">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a data-target="hero" class="mobile-nav-item">Home</a>
+    <a data-target="about" class="mobile-nav-item">About</a>
+    <a data-target="services" class="mobile-nav-item">Services</a>
+    <a data-target="sectors" class="mobile-nav-item">Sectors</a>
+    <a data-target="process" class="mobile-nav-item">Process</a>
+    <a data-target="history" class="mobile-nav-item">History</a>
+    <a data-target="why-us" class="mobile-nav-item">Why ACS</a>
+    <a data-target="testimonials" class="mobile-nav-item">Endorsements</a>
+    <a href="#contact" class="btn btn-primary" style="margin-top: 20px;" id="mobile-cta-btn">Get in Touch</a>
+  </div>
+
+  <!-- -------------------------------------------------------------
+       HERO SECTION WITH NETWORKING CANVAS
+       ------------------------------------------------------------- -->
+  <section id="hero">
+    <div class="hero-mesh-overlay"></div>
+    <div class="hero-glow-bubble-1"></div>
+    <div class="hero-glow-bubble-2"></div>
+    
+    <canvas id="hero-canvas"></canvas>
+    
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">REIMAGINING TALENT ACQUISITION</span>
+          <h1 class="hero-title">
+            Connecting Careers.
+            <span>Driving Strategic Growth.</span>
+          </h1>
+          <p class="hero-desc">
+            Avionic Consulting is a premium, enterprise-grade talent acquisition and strategic HR advisory partner. We resolve talent scarcity at scale, establishing resilient leadership across IT, BFSI, Healthcare, Pharma, Aerospace, and defense industries.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary hover-active" id="hero-primary-cta">Start Consultation <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#services" class="btn btn-secondary hover-active" id="hero-secondary-cta">Explore Solutions</a>
+          </div>
+        </div>
+
+        <!-- Styled logo mark (arrow only) widget replacing pipeline board -->
+        <div class="hero-logo-mark-widget hover-active-dark" data-cursor-style="dark">
+          <svg viewBox="0 0 180 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <style>
+                .h-cls-2 { fill: #36453b; }
+                .h-cls-3 { fill: #016fb9; }
+                .h-cls-4 { fill: #e2c044; }
+              </style>
+            </defs>
+            <path class="h-cls-4" d="M126.93,57.34h52.04c0,14.37-5.82,27.38-15.22,36.81l-36.81-36.81Z"/>
+            <path class="h-cls-4" d="M126.93,57.37h-52.04c0-14.37,5.82-27.38,15.22-36.81l36.81,36.81Z"/>
+            <path class="h-cls-2" d="M127.03,58.04v179.55c-49.58,0-94.49-20.07-127.03-52.53l72.57-72.57,54.46-54.46Z"/>
+            <path class="h-cls-4" d="M126.93,58.31V6.27c14.37,0,27.38,5.82,36.81,15.22l-36.81,36.81Z"/>
+            <path class="h-cls-3" d="M163.63,58.04v179.55c-49.58,0-94.49-20.07-127.03-52.53l72.57-72.57,54.46-54.46Z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       TRUST / METRICS INDICATORS
+       ------------------------------------------------------------- -->
+  <section id="metrics">
+    <div class="container">
+      <div class="metrics-wrapper">
+        <div class="metric-card">
+          <div class="metric-number" data-target="80"><span class="count-val">0</span><span>%+</span></div>
+          <div class="metric-label">Offer-To-Join Ratio</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number" data-target="10"><span class="count-val">0</span><span>+</span></div>
+          <div class="metric-label">Years Leadership</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number" data-target="30"><span class="count-val">0</span><span>+</span></div>
+          <div class="metric-label">Senior Placements / 6 Mo</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number" data-target="90"><span class="count-val">0</span><span>-Day</span></div>
+          <div class="metric-label">Placement Guarantee</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       STRATEGIC ABOUT & FOUNDER'S MESSAGE
+       ------------------------------------------------------------- -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Editorial Quote Card representing CEO -->
+        <div class="about-editorial-image hover-active-dark" data-cursor-style="dark">
+          <div class="about-quote">
+            "Serving our clients with the finest services on time, with significant advantage in quality and cost."
+          </div>
+          <div class="about-author">
+            <h4>Devika Nekkanti</h4>
+            <p>Founder & CEO, Avionic Consulting</p>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="section-header">
+            <span class="tag">Who We Are</span>
+            <h2>Bridging the gap between <span>exceptional capability & target objectives.</span></h2>
+          </div>
+          <p class="about-lead">
+            We solve the critical challenge of leadership and technical talent scarcity at scale, partnering with organizations to build high-performance teams.
+          </p>
+          <p class="about-paragraph">
+            Avionic Consulting operates across Pan India, Africa, the Middle East, and Japan, bridging full-time, contractual, and project-based roles. We are a quality-driven search firm built on a relationship-first approach, serving clients with rigorous vetting systems that deliver verified profiles, not massive databases.
+          </p>
+          
+          <div class="about-list">
+            <div class="about-list-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <h5>Global Sourcing Network</h5>
+                <p>Access to passive executive communities across India, APAC, and EMEA.</p>
+              </div>
+            </div>
+            <div class="about-list-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <h5>Rigorous Pre-Screening</h5>
+                <p>Structured skill validation and culture alignment before CV presentation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       SERVICES SECTION REDESIGN (Elongated Glassmorphic Selection Pills)
+       ------------------------------------------------------------- -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Our Service Offerings</span>
+        <h2>Explore Professional B2B Mandates <span>Designed for Enterprise Growth.</span></h2>
+      </div>
+
+      <!-- Elongated Glassmorphic Category Selector (Slender Pill Style) -->
+      <div class="services-selection-board">
+        <!-- Recruitment Selector -->
+        <div class="selector-block active hover-active" data-group="recruitment" role="tab" aria-selected="true">
+          <div class="selector-icon">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div class="selector-text">
+            <h3>Recruitment Services</h3>
+          </div>
+        </div>
+
+        <!-- Strategic HR Selector -->
+        <div class="selector-block hover-active" data-group="strategic" role="tab" aria-selected="false">
+          <div class="selector-icon">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <div class="selector-text">
+            <h3>Strategic HR Services</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 1 Display Group (Recruitment - Visible by default to prevent empty space) -->
+      <div class="services-display-group active" id="group-recruitment" style="display: block; opacity: 1;">
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <h3>Standard Recruitment</h3>
+              <p>End-to-end recruitment for permanent positions across all corporate levels. We build a high-performance candidate pipeline matched directly to your specific technical and culture objectives.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">01</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="Standard Recruitment">Discuss Mandate <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-diagram-project"></i></div>
+              <h3>RPO Solutions</h3>
+              <p>Recruitment Process Outsourcing. We embed specialized recruitment operations, global sourcing tools, vetting metrics, and active networks directly on behalf of your scale targets.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">02</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="RPO Solutions">Discuss Mandate <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-bolt"></i></div>
+              <h3>On-Demand Recruitment</h3>
+              <p>Flexible, rapid-deployment sourcing and candidate search sprints designed to resolve sudden vacancy requirements or highly aggressive growth targets.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">03</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="On-Demand Sourcing">Discuss Mandate <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <h3>Dedicated Recruitment</h3>
+              <p>An embedded recruiter operating inside your goals and targets under our managed workspace environment. Combines internal speed with external candidate network access.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">04</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="Dedicated Recruitment">Discuss Mandate <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+              <h3>Project-Based Sprints</h3>
+              <p>High-intensity, time-bound sourcing campaigns aimed at building whole departments, staffing new geographic locations, or supporting strategic facility launches.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">05</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="Project-Based Sprints">Discuss Mandate <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 2 Display Group (Strategic HR) -->
+      <div class="services-display-group" id="group-strategic" style="display: none; opacity: 0;">
+        <div class="services-grid">
+          <!-- Card 1 (BT) -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-right-left"></i></div>
+              <h3>Build & Transfer (BT Model)</h3>
+              <p>ACS develops custom organizational HR frameworks, leaf systems, compliance handbooks, attendance protocols, PMS rating charts, and SOPs. Handed over completely in 30-45 days.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">06</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="BT Model" data-model-val="BT Model">Inquire Details <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 2 (BOT) -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-business-time"></i></div>
+              <h3>Build, Operate & Transfer (BOT)</h3>
+              <p>We build the frameworks and operate the HR operations for 75-90 days. We then transition the entire system and operations data cleanly to your internal HR hire once onboarded.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">07</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="BOT Model" data-model-val="BOT Model">Inquire Details <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 3 (BOM) -->
+          <div class="service-card hover-active">
+            <div class="service-card-top">
+              <div class="service-icon"><i class="fa-solid fa-sliders"></i></div>
+              <h3>Build, Operate & Manage (BOM)</h3>
+              <p>ACS establishes the complete HR frameworks and continuously manages your internal HR department under a retained model, assigning embedded coordinators managed directly by ACS.</p>
+            </div>
+            <div class="service-card-bottom">
+              <span class="service-card-number">08</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="BOM Model" data-model-val="BOM Model">Inquire Details <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+
+          <!-- Card 4 (Consulting & Shared Services) -->
+          <div class="shared-service-full-card hover-active">
+            <div class="service-card-top">
+              <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--color-slate-green); margin-bottom: var(--spacing-sm);">Strategic HR Consulting & Shared Services</h3>
+              <p>Workforce planning, organizational restructuring, custom HR policy design, compliance advisory, and talent strategy mapped directly to your core business goals. We partner to establish policy-driven HR workflows aligned with your business scale.</p>
+            </div>
+            <div class="service-card-bottom" style="margin-top: var(--spacing-md);">
+              <span class="service-card-number">09</span>
+              <a href="#contact" class="service-card-link service-ref-link" data-service-val="Strategic HR Consulting" data-model-val="General Consulting">Discuss Strategy <i class="fa-solid fa-arrow-right-long"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       SECTORS WE SERVE
+       ------------------------------------------------------------- -->
+  <section id="sectors">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Cross-Industry Expertise</span>
+        <h2>Industries We Serve <span>Delivering Precision Talent Across Verticals.</span></h2>
+      </div>
+
+      <div class="sectors-grid">
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-laptop-code"></i>
+          <h3>IT & ITES</h3>
+          <p>Product Architects, SaaS developers, technical leaders, and platform developers.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-building-columns"></i>
+          <h3>BFSI</h3>
+          <p>Investment bankers, fintech product teams, risk assessors, and financial modelers.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-building"></i>
+          <h3>Real Estate & Construction</h3>
+          <p>Project managers, civil architects, and senior operations leaders.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-flask-vial"></i>
+          <h3>Pharma & CRO</h3>
+          <p>Clinical researchers, formulation scientists, and bio-informatics experts.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-jet-fighter-up"></i>
+          <h3>Defense & Aerospace</h3>
+          <p>High-reliability structural engineers and systems integration specialists.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-school"></i>
+          <h3>Education</h3>
+          <p>Academic leaders, deans, and strategic growth directors.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-gears"></i>
+          <h3>Manufacturing</h3>
+          <p>Plant managers, logistics leads, and supply chain specialists.</p>
+        </div>
+        <div class="sector-card hover-active-dark">
+          <i class="fa-solid fa-bullhorn"></i>
+          <h3>Branding, Marketing & Events</h3>
+          <p>Brand strategists, creative directors, and communications leads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       RECRUITMENT PROCESS TIMELINE (Fully Responsive Alignment)
+       ------------------------------------------------------------- -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">The ACS Method</span>
+        <h2>Our Strategic Sourcing Process <span>How We Coordinate Search and Sprints.</span></h2>
+      </div>
+
+      <div class="process-timeline-outer">
+        <div class="process-timeline-line"></div>
+        <div class="process-timeline-progress" id="timeline-progress"></div>
+        
+        <div class="process-timeline-inner">
+          <div class="process-node active">
+            <div class="process-dot"></div>
+            <div class="process-step">Step 01</div>
+            <h3>Discovery & SLA Alignment</h3>
+            <p>Analyzing job requirements, organizational culture, CTC bands, and deliverables timeline.</p>
+          </div>
+          <div class="process-node">
+            <div class="process-dot"></div>
+            <div class="process-step">Step 02</div>
+            <h3>Sourcing & Targeting</h3>
+            <p>Deploying our active channels and private networks spanning India, EMEA, and APAC.</p>
+          </div>
+          <div class="process-node">
+            <div class="process-dot"></div>
+            <div class="process-step">Step 03</div>
+            <h3>Rigorous Screening</h3>
+            <p>Rigorous pre-interviewing, validating candidates against strict core and cultural requirements.</p>
+          </div>
+          <div class="process-node">
+            <div class="process-dot"></div>
+            <div class="process-step">Step 04</div>
+            <h3>Client Evaluation</h3>
+            <p>Scheduling validated profiles with real-time tracking, feedback integration, and zero surprises.</p>
+          </div>
+          <div class="process-node">
+            <div class="process-dot"></div>
+            <div class="process-step">Step 05</div>
+            <h3>Placement & Join Success</h3>
+            <p>Transition tracking, offer negotiations, and support leading to >80% offer-to-join ratio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       AVIONIC'S HISTORY SECTION ("Journey Map Dotted Line" Redesign)
+       ------------------------------------------------------------- -->
+  <section id="history">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Our Milestones</span>
+        <h2>Our Journey of Growth <span>Over a Decade of Building High-Scale Teams.</span></h2>
+      </div>
+
+      <div class="history-timeline-container">
+        <!-- Dashed centerline "map pathway" -->
+        <div class="history-spine"></div>
+        <div class="history-spine-progress" id="history-progress"></div>
+
+        <div class="history-milestone-list">
+          
+          <!-- Milestone 2012 -->
+          <div class="history-milestone-item left">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2012</span>
+              <h4>Founded with a vision for meaningful hiring partnerships</h4>
+            </div>
+          </div>
+
+          <!-- Milestone 2015 -->
+          <div class="history-milestone-item right">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2015</span>
+              <h4>Established operations and built strong business relationships, Joined BNI</h4>
+            </div>
+          </div>
+
+          <!-- Milestone 2018 -->
+          <div class="history-milestone-item left">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2018</span>
+              <h4>Expanded beyond IT into multiple industries</h4>
+            </div>
+          </div>
+
+          <!-- Milestone 2021 -->
+          <div class="history-milestone-item right">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2021</span>
+              <h4>Supporting large MNCs like ACL and enterprise hiring</h4>
+            </div>
+          </div>
+
+          <!-- Milestone 2022 -->
+          <div class="history-milestone-item left">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2022</span>
+              <h4>Achieving Significant Milestones</h4>
+            </div>
+          </div>
+
+          <!-- Milestone 2023 -->
+          <div class="history-milestone-item right">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2023</span>
+              <h4>Expanded hiring support across international markets</h4>
+            </div>
+          </div>
+
+          <!-- Milestone 2025 -->
+          <div class="history-milestone-item left">
+            <div class="history-milestone-dot"></div>
+            <div class="history-block-card">
+              <span class="history-year-tag">2025</span>
+              <h4>Evolved into Talent Acquisition & HR Consulting with AI-enabled recruitment</h4>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom B2B notice box as per design diagram -->
+      <div class="history-summary-callout">
+        <i class="fa-solid fa-circle-info"></i>
+        <p>20+ Years of Collective Industry Experience. One mission: helping businesses build teams that scale.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       WHY CHOOSE US
+       ------------------------------------------------------------- -->
+  <section id="why-us">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="tag">The ACS Edge</span>
+        <h2>Why Enterprise Brands Choose <span>Avionic Consulting.</span></h2>
+      </div>
+
+      <div class="why-us-grid">
+        <div class="why-card hover-active">
+          <h4><i class="fa-solid fa-gauge-high"></i> Fast Turnaround</h4>
+          <p>We respect client timelines, delivering validated candidate profiles within defined SLAs without compromising quality standards.</p>
+        </div>
+        <div class="why-card hover-active">
+          <h4><i class="fa-solid fa-shield-halved"></i> Quality Over Quantity</h4>
+          <p>No mass resumes or automated databases. We submit only highly relevant profiles that we have personally pre-screened and vetted.</p>
+        </div>
+        <div class="why-card hover-active">
+          <h4><i class="fa-solid fa-handshake"></i> Relationship-First</h4>
+          <p>We act as a long-term strategic advisor, operating with absolute transparency, honesty, and real-time candidate data updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       TESTIMONIALS ENDORSEMENTS & 3-LINE CONTINUOUS MARQUEE
+       ------------------------------------------------------------- -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header text-center" style="margin-bottom: 0;">
+        <span class="tag">Client Endorsements</span>
+        <h2>Strategic Impact, <span>Validated by Our Partners.</span></h2>
+      </div>
+
+      <div class="testimonials-viewport">
+        <!-- Slide 1 -->
+        <div class="testimonial-slide active">
+          <blockquote>
+            "For our rapidly scaling fintech platform, ACS delivered precisely the right mix of service, product, and technical talent. Exceptional quality, every time."
+          </blockquote>
+          <div class="testimonial-author">
+            <h4>MD, Fintech Company</h4>
+            <p>Strategic Mandate Client</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="testimonial-slide">
+          <blockquote>
+            "With an impressive 80%+ success record, ACS helped us hire over 30 professionals in just six months. Truly a reliable partner."
+          </blockquote>
+          <div class="testimonial-author">
+            <h4>HR Director, Enterprise Client</h4>
+            <p>Scale Sprints Partnership</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="testimonial-slide">
+          <blockquote>
+            "ACS successfully placed CxO - level and senior financial leaders for our international business - navigating complexity with professionalism and speed."
+          </blockquote>
+          <div class="testimonial-author">
+            <h4>VP HR, Global Conglomerate</h4>
+            <p>Executive Search Mandate</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="testimonial-nav-arrows">
+        <button class="arrow-btn hover-active" id="prev-testimonial" aria-label="Previous Testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="arrow-btn hover-active" id="next-testimonial" aria-label="Next Testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+
+      <!-- 3-Line Endless Logo Marquee (Continuous scrolling hardware accelerated) -->
+      <div class="marquee-container">
+        <!-- Line 1: Leftward scrolling -->
+        <div class="marquee-track scroll-left">
+          <div class="marquee-item"><i class="fa-solid fa-laptop-code"></i> FinTech Leaders</div>
+          <div class="marquee-item"><i class="fa-solid fa-hospital"></i> CRO Global Health</div>
+          <div class="marquee-item"><i class="fa-solid fa-building-columns"></i> Banking Capital</div>
+          <div class="marquee-item"><i class="fa-solid fa-jet-fighter-up"></i> AeroDefence Systems</div>
+          <div class="marquee-item"><i class="fa-solid fa-graduation-cap"></i> EduGrowth Corp</div>
+          <div class="marquee-item"><i class="fa-solid fa-gears"></i> HeavyManufacture Co</div>
+          <!-- Duplicate items to loop endlessly -->
+          <div class="marquee-item"><i class="fa-solid fa-laptop-code"></i> FinTech Leaders</div>
+          <div class="marquee-item"><i class="fa-solid fa-hospital"></i> CRO Global Health</div>
+          <div class="marquee-item"><i class="fa-solid fa-building-columns"></i> Banking Capital</div>
+          <div class="marquee-item"><i class="fa-solid fa-jet-fighter-up"></i> AeroDefence Systems</div>
+          <div class="marquee-item"><i class="fa-solid fa-graduation-cap"></i> EduGrowth Corp</div>
+          <div class="marquee-item"><i class="fa-solid fa-gears"></i> HeavyManufacture Co</div>
+        </div>
+
+        <!-- Line 2: Rightward scrolling -->
+        <div class="marquee-track scroll-right">
+          <div class="marquee-item"><i class="fa-solid fa-shield-halved"></i> DefenceTech Labs</div>
+          <div class="marquee-item"><i class="fa-solid fa-prescription-bottle-medical"></i> PharmaResearch Inc</div>
+          <div class="marquee-item"><i class="fa-solid fa-city"></i> RealEstate Holdings</div>
+          <div class="marquee-item"><i class="fa-solid fa-server"></i> CloudSaaS Scale</div>
+          <div class="marquee-item"><i class="fa-solid fa-truck-ramp-box"></i> LogisticGlobal Corp</div>
+          <div class="marquee-item"><i class="fa-solid fa-bezier-curve"></i> CreativeBrand Ag</div>
+          <!-- Duplicate items to loop endlessly -->
+          <div class="marquee-item"><i class="fa-solid fa-shield-halved"></i> DefenceTech Labs</div>
+          <div class="marquee-item"><i class="fa-solid fa-prescription-bottle-medical"></i> PharmaResearch Inc</div>
+          <div class="marquee-item"><i class="fa-solid fa-city"></i> RealEstate Holdings</div>
+          <div class="marquee-item"><i class="fa-solid fa-server"></i> CloudSaaS Scale</div>
+          <div class="marquee-item"><i class="fa-solid fa-truck-ramp-box"></i> LogisticGlobal Corp</div>
+          <div class="marquee-item"><i class="fa-solid fa-bezier-curve"></i> CreativeBrand Ag</div>
+        </div>
+
+        <!-- Line 3: Leftward scrolling -->
+        <div class="marquee-track scroll-left">
+          <div class="marquee-item"><i class="fa-solid fa-microchip"></i> Semiconductors Ltd</div>
+          <div class="marquee-item"><i class="fa-solid fa-wind"></i> CleanEnergy Ventures</div>
+          <div class="marquee-item"><i class="fa-solid fa-scale-balanced"></i> Corporate Legal Group</div>
+          <div class="marquee-item"><i class="fa-solid fa-dna"></i> Biotech Pioneers</div>
+          <div class="marquee-item"><i class="fa-solid fa-plane"></i> Global Aviation Partners</div>
+          <div class="marquee-item"><i class="fa-solid fa-network-wired"></i> Telecom Networks</div>
+          <!-- Duplicate items to loop endlessly -->
+          <div class="marquee-item"><i class="fa-solid fa-microchip"></i> Semiconductors Ltd</div>
+          <div class="marquee-item"><i class="fa-solid fa-wind"></i> CleanEnergy Ventures</div>
+          <div class="marquee-item"><i class="fa-solid fa-scale-balanced"></i> Corporate Legal Group</div>
+          <div class="marquee-item"><i class="fa-solid fa-dna"></i> Biotech Pioneers</div>
+          <div class="marquee-item"><i class="fa-solid fa-plane"></i> Global Aviation Partners</div>
+          <div class="marquee-item"><i class="fa-solid fa-network-wired"></i> Telecom Networks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       LEAD PORTAL / INQUIRY FORM
+       ------------------------------------------------------------- -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Strategic Contact Information -->
+        <div class="contact-info-panel hover-active-dark" data-cursor-style="dark">
+          <div class="info-top">
+            <h3>Let's Build the Future, Together.</h3>
+            <p>We are ready to connect you with the talent that drives growth. Reach out to arrange a strategic assessment of your current recruitment framework.</p>
+            
+            <div class="contact-methods">
+              <div class="method-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <h5>Headquarters</h5>
+                  <p>
+                    <a href="https://maps.app.goo.gl/yHNTLRhHU5VWUiLb8"
+                     target="_blank"
+                       rel="noopener noreferrer">
+                      A404, Signature 2 Business Park, Makarba, Ahmedabad, Gujarat 382210
+                   </a>
+                  </p>
+                </div>
+              </div>
+              <div class="method-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <h5>Corporate Email</h5>
+                  <p><a href="mailto:devika@avionicconsulting.com" class="hover-active">devika@avionicconsulting.com</a></p>
+                </div>
+              </div>
+              <div class="method-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <h5>Direct Inquiries</h5>
+                  <p><a href="tel:+919998257143" class="hover-active">+91 99982 57143</a> / <a href="tel:+919227551213" class="hover-active">+91 92275 51213</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-bottom">
+            <h5>Connect Internationally</h5>
+            <div class="info-social-links">
+              <a href="https://www.linkedin.com/company/avionic-consulting-solutions/" class="social-btn hover-active" target="_blank" rel="noopener" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/avionicconsulting/" class="social-btn hover-active" target="_blank" rel="noopener" aria-label="Instagram Profile"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://wa.me/919998257143" class="social-btn hover-active" target="_blank" rel="noopener" aria-label="WhatsApp Business"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- B2B Enterprise Lead Form -->
+        <div class="inquiry-form-container hover-active">
+          <!-- Loading State Overlay -->
+          <div class="form-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <h3>Validating Mandate</h3>
+            <p>Establishing secure handshake with Avionic servers...</p>
+          </div>
+
+          <!-- Success State Overlay -->
+          <div class="form-overlay" id="success-overlay">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Mandate Submitted</h3>
+            <p>We have successfully received your strategic inquiry. Devika Nekkanti or a designated Senior Partner will reach out within 4 business hours.</p>
+            <button class="btn btn-secondary" style="margin-top: 20px;" id="reset-form-btn">New Request</button>
+          </div>
+
+          <div class="section-header">
+            <span class="tag">Inquiry Portal</span>
+            <h3>B2B Mandate Assessment</h3>
+          </div>
+
+          <form id="enterprise-form" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="group-name">
+                <input type="text" id="form-name" placeholder=" " required>
+                <label for="form-name">Full Name</label>
+                <div class="error-msg">Please enter your full name.</div>
+              </div>
+              <div class="form-group" id="group-email">
+                <input type="email" id="form-email" placeholder=" " required>
+                <label for="form-email">Work Email</label>
+                <div class="error-msg">Please enter a valid work email.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="group-phone">
+                <input type="tel" id="form-phone" placeholder=" " required>
+                <label for="form-phone">Contact Number</label>
+                <div class="error-msg">Please enter your phone number.</div>
+              </div>
+              <div class="form-group" id="group-company">
+                <input type="text" id="form-company" placeholder=" " required>
+                <label for="form-company">Company Name</label>
+                <div class="error-msg">Please enter your organization's name.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="group-service">
+                <select id="form-service" required>
+                  <option value="" disabled selected hidden></option>
+                  <optgroup label="Recruitment Services">
+                    <option value="Standard Recruitment">Standard Recruitment</option>
+                    <option value="RPO Solutions">RPO Solutions</option>
+                    <option value="On-Demand Sourcing">On-Demand Sourcing</option>
+                    <option value="Dedicated Recruitment">Dedicated Recruitment</option>
+                    <option value="Project-Based Sprints">Project-Based Sprints</option>
+                  </optgroup>
+                  <optgroup label="Strategic HR Services">
+                    <option value="Strategic HR Consulting">Strategic HR Consulting</option>
+                    <option value="BT Model">Build & Transfer (BT Model)</option>
+                    <option value="BOT Model">Build, Operate & Transfer (BOT Model)</option>
+                    <option value="BOM Model">Build, Operate & Manage (BOM Model)</option>
+                  </optgroup>
+                </select>
+                <label for="form-service">Required Service Option</label>
+                <div class="error-msg">Please select a service option.</div>
+              </div>
+
+              <div class="form-group" id="group-model">
+                <select id="form-model" required>
+                  <option value="" disabled selected hidden></option>
+                  <option value="BT Model">Build & Transfer (BT Model)</option>
+                  <option value="BOT Model">Build, Operate & Transfer (BOT Model)</option>
+                  <option value="BOM Model">Build, Operate & Manage (BOM Model)</option>
+                  <option value="General Consulting">General HR Consulting / Shared Services</option>
+                  <option value="Recruitment Only">Recruitment Sourcing Only</option>
+                </select>
+                <label for="form-model">Preferred Advisory Model</label>
+                <div class="error-msg">Please select an advisory structure.</div>
+              </div>
+            </div>
+
+            <div class="form-group" id="group-message">
+              <textarea id="form-message" placeholder=" " required></textarea>
+              <label for="form-message">Detailed Requirements Mandate</label>
+              <div class="error-msg">Please detail your recruitment or organizational objectives.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary hover-active" style="width: 100%;">Submit Strategic Mandate <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------- -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <!-- Inlined scaled white logo markup -->
+          <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 861.66 238.75">
+          <defs>
+            <style>
+              .cls-1 { fill: none; stroke: #a7a9ac; stroke-miterlimit: 10; }
+              .cls-2 { fill: #36453b; }
+              .cls-3 { fill: #016fb9; }
+              .cls-4 { fill: #e2c044; }
+            </style>
+          </defs>
+          <g id="Layer_1-2" data-name="Layer 1">
+            <path class="cls-4" d="M284.88,223.97c1.78,0,3.32-.28,4.61-.85,1.29-.57,2.63-1.47,4.04-2.71l3.34,3.23c-3.25,3.39-7.19,5.09-11.83,5.09s-8.49-1.41-11.55-4.22c-3.06-2.81-4.59-6.38-4.59-10.68s1.56-7.89,4.68-10.76c3.12-2.87,7.05-4.31,11.81-4.31s8.73,1.66,11.92,4.97l-3.29,3.39c-1.46-1.32-2.85-2.25-4.15-2.77-1.3-.52-2.83-.79-4.59-.79-3.1,0-5.71.95-7.81,2.84-2.11,1.89-3.16,4.3-3.16,7.24s1.05,5.4,3.14,7.37c2.09,1.97,4.57,2.96,7.44,2.96Z"/>
+            <path class="cls-4" d="M330.58,225.44c-2.34,2.19-5.27,3.29-8.78,3.29s-6.44-1.1-8.78-3.29c-2.34-2.19-3.51-4.88-3.51-8.05s1.17-5.86,3.51-8.05c2.34-2.19,5.27-3.29,8.78-3.29s6.44,1.1,8.78,3.29c2.34,2.19,3.51,4.88,3.51,8.05s-1.17,5.86-3.51,8.05ZM316.51,222.58c1.39,1.34,3.15,2.01,5.29,2.01s3.9-.67,5.29-2.01c1.39-1.34,2.09-3.07,2.09-5.19s-.7-3.86-2.09-5.2c-1.39-1.34-3.15-2.01-5.29-2.01s-3.9.67-5.29,2.01c-1.39,1.34-2.08,3.07-2.08,5.2s.69,3.86,2.08,5.19Z"/>
+            <path class="cls-4" d="M353.81,216.48v11.92h-4.92v-22.02h4.92v4.02c.79-1.35,1.88-2.42,3.27-3.19,1.39-.77,2.89-1.16,4.5-1.16,2.63,0,4.76.76,6.39,2.28,1.62,1.52,2.44,3.71,2.44,6.58v13.5h-4.92v-12.09c0-4.06-1.78-6.09-5.36-6.09-1.7,0-3.18.53-4.43,1.59-1.26,1.06-1.89,2.62-1.89,4.66Z"/>
+            <path class="cls-4" d="M391.39,216.48v11.92h-4.92v-22.02h4.92v4.02c.79-1.35,1.88-2.42,3.27-3.19,1.39-.77,2.89-1.16,4.5-1.16,2.63,0,4.76.76,6.39,2.28,1.62,1.52,2.44,3.71,2.44,6.58v13.5h-4.92v-12.09c0-4.06-1.78-6.09-5.36-6.09-1.7,0-3.18.53-4.43,1.59-1.26,1.06-1.89,2.62-1.89,4.66Z"/>
+            <path class="cls-4" d="M445.78,219.42h-18.31c.12,1.6.89,2.89,2.33,3.87,1.43.98,3.07,1.47,4.92,1.47,2.93,0,5.15-.87,6.67-2.61l2.81,2.9c-2.52,2.46-5.8,3.68-9.83,3.68-3.28,0-6.07-1.03-8.36-3.08-2.3-2.06-3.45-4.82-3.45-8.28s1.17-6.22,3.51-8.26c2.34-2.04,5.1-3.06,8.28-3.06s5.88.9,8.1,2.71,3.34,4.3,3.34,7.47v3.19ZM427.47,215.77h13.39c0-1.85-.61-3.27-1.84-4.26-1.23-.99-2.74-1.49-4.54-1.49s-3.42.52-4.85,1.55c-1.43,1.04-2.15,2.44-2.15,4.2Z"/>
+            <path class="cls-4" d="M470.76,228.73c-3.25,0-6.04-1.04-8.38-3.13-2.34-2.08-3.51-4.81-3.51-8.18s1.22-6.11,3.67-8.22c2.44-2.11,5.42-3.17,8.93-3.17s6.48,1.15,8.91,3.44l-2.9,3.35c-2.02-1.66-4.05-2.48-6.1-2.48s-3.83.64-5.33,1.92c-1.51,1.28-2.26,2.94-2.26,4.97s.75,3.75,2.24,5.15c1.49,1.41,3.33,2.11,5.51,2.11s4.24-.94,6.17-2.81l2.9,2.98c-2.84,2.71-6.12,4.06-9.83,4.06Z"/>
+            <path class="cls-4" d="M500.97,210.1v11.18c0,1.05.29,1.88.88,2.5.59.62,1.41.93,2.46.93s2.06-.48,3.03-1.45l2.02,3.27c-1.73,1.46-3.64,2.19-5.73,2.19s-3.88-.68-5.36-2.05c-1.48-1.37-2.22-3.21-2.22-5.53v-11.05h-2.94v-3.73h2.94v-6.91h4.92v6.91h6.15v3.73h-6.15Z"/>
+            <path class="cls-4" d="M522.78,201.99c-.61-.58-.92-1.27-.92-2.07s.31-1.49.92-2.07c.61-.58,1.35-.87,2.19-.87s1.58.29,2.2.87c.61.58.92,1.27.92,2.07s-.31,1.49-.92,2.07-1.35.87-2.2.87-1.58-.29-2.19-.87ZM527.39,228.4h-4.92v-22.02h4.92v22.02Z"/>
+            <path class="cls-4" d="M548.64,216.48v11.92h-4.92v-22.02h4.92v4.02c.79-1.35,1.88-2.42,3.27-3.19,1.39-.77,2.89-1.16,4.5-1.16,2.63,0,4.76.76,6.39,2.28,1.62,1.52,2.44,3.71,2.44,6.58v13.5h-4.92v-12.09c0-4.06-1.78-6.09-5.36-6.09-1.7,0-3.18.53-4.43,1.59-1.26,1.06-1.89,2.62-1.89,4.66Z"/>
+            <path class="cls-4" d="M602.9,206.38v19.21c0,3.89-1.12,6.81-3.36,8.76-2.24,1.95-5.11,2.92-8.63,2.92s-6.69-1.04-9.53-3.11l2.33-3.52c2.28,1.63,4.59,2.44,6.91,2.44s4.17-.57,5.53-1.7,2.04-2.94,2.04-5.42v-2.82c-.73,1.3-1.78,2.33-3.14,3.11-1.36.77-2.89,1.16-4.59,1.16-3.1,0-5.65-1.02-7.64-3.06-1.99-2.04-2.98-4.58-2.98-7.62s.99-5.57,2.98-7.62c1.99-2.04,4.53-3.06,7.62-3.06s5.6,1.2,7.53,3.6v-3.27h4.92ZM584.69,216.54c0,1.81.59,3.37,1.78,4.68,1.19,1.31,2.78,1.97,4.79,1.97s3.63-.63,4.87-1.9c1.24-1.27,1.87-2.85,1.87-4.74s-.63-3.49-1.89-4.8-2.88-1.97-4.87-1.97-3.58.68-4.76,2.03c-1.18,1.35-1.78,2.93-1.78,4.74Z"/>
+            <path class="cls-4" d="M655.19,223.97c1.78,0,3.32-.28,4.61-.85,1.29-.57,2.63-1.47,4.04-2.71l3.34,3.23c-3.25,3.39-7.19,5.09-11.83,5.09s-8.49-1.41-11.55-4.22c-3.06-2.81-4.59-6.38-4.59-10.68s1.56-7.89,4.68-10.76c3.12-2.87,7.05-4.31,11.81-4.31s8.73,1.66,11.92,4.97l-3.29,3.39c-1.46-1.32-2.85-2.25-4.15-2.77-1.3-.52-2.83-.79-4.59-.79-3.1,0-5.71.95-7.81,2.84-2.11,1.89-3.16,4.3-3.16,7.24s1.05,5.4,3.14,7.37c2.09,1.97,4.57,2.96,7.44,2.96Z"/>
+            <path class="cls-4" d="M700.94,228.4h-4.48v-2.94c-1.93,2.18-4.52,3.27-7.77,3.27-2.43,0-4.44-.65-6.04-1.95-1.59-1.3-2.39-3.03-2.39-5.19s.85-3.79,2.55-4.86c1.7-1.08,4-1.61,6.89-1.61h6.37v-.83c0-2.92-1.73-4.39-5.18-4.39-2.17,0-4.42.75-6.76,2.24l-2.2-2.9c2.84-2.13,6.06-3.19,9.66-3.19,2.75,0,5,.66,6.74,1.97,1.74,1.31,2.61,3.37,2.61,6.19v14.2ZM696.02,220.2v-1.86h-5.53c-3.54,0-5.31,1.05-5.31,3.15,0,1.08.44,1.9,1.32,2.46.88.57,2.1.85,3.67.85s2.93-.41,4.11-1.24c1.17-.83,1.76-1.95,1.76-3.35Z"/>
+            <path class="cls-4" d="M729.25,210.72c-2.43,0-4.26.75-5.49,2.24-1.23,1.49-1.84,3.49-1.84,6v9.44h-4.92v-22.02h4.92v4.43c.79-1.38,1.87-2.51,3.23-3.39s2.8-1.34,4.32-1.37l.04,4.68h-.26Z"/>
+            <path class="cls-4" d="M765.38,219.42h-18.31c.12,1.6.89,2.89,2.33,3.87,1.43.98,3.07,1.47,4.92,1.47,2.93,0,5.15-.87,6.67-2.61l2.81,2.9c-2.52,2.46-5.8,3.68-9.83,3.68-3.28,0-6.07-1.03-8.36-3.08-2.3-2.06-3.45-4.82-3.45-8.28s1.17-6.22,3.51-8.26c2.34-2.04,5.1-3.06,8.28-3.06s5.88.9,8.1,2.71,3.34,4.3,3.34,7.47v3.19ZM747.08,215.77h13.39c0-1.85-.61-3.27-1.84-4.26-1.23-.99-2.74-1.49-4.54-1.49s-3.42.52-4.85,1.55c-1.43,1.04-2.15,2.44-2.15,4.2Z"/>
+            <path class="cls-4" d="M801.74,219.42h-18.31c.12,1.6.89,2.89,2.33,3.87,1.43.98,3.07,1.47,4.92,1.47,2.93,0,5.15-.87,6.67-2.61l2.81,2.9c-2.52,2.46-5.8,3.68-9.83,3.68-3.28,0-6.07-1.03-8.36-3.08-2.3-2.06-3.45-4.82-3.45-8.28s1.17-6.22,3.51-8.26c2.34-2.04,5.1-3.06,8.28-3.06s5.88.9,8.1,2.71,3.34,4.3,3.34,7.47v3.19ZM783.43,215.77h13.39c0-1.85-.61-3.27-1.84-4.26-1.23-.99-2.74-1.49-4.54-1.49s-3.42.52-4.85,1.55c-1.43,1.04-2.15,2.44-2.15,4.2Z"/>
+            <path class="cls-4" d="M828.6,210.72c-2.43,0-4.26.75-5.49,2.24-1.23,1.49-1.84,3.49-1.84,6v9.44h-4.92v-22.02h4.92v4.43c.79-1.38,1.87-2.51,3.23-3.39s2.8-1.34,4.32-1.37l.04,4.68h-.26Z"/>
+            <path class="cls-4" d="M859.64,221.82c0,2.1-.81,3.77-2.41,5.03-1.61,1.26-3.67,1.88-6.19,1.88-1.7,0-3.46-.29-5.29-.87-1.83-.58-3.45-1.39-4.85-2.44l2.37-3.6c2.72,1.93,5.36,2.9,7.9,2.9,1.11,0,1.99-.24,2.63-.72.64-.48.97-1.1.97-1.84,0-1.1-1.55-2.1-4.65-2.98-.23-.08-.41-.14-.53-.16-4.86-1.24-7.29-3.31-7.29-6.21,0-2.04.84-3.68,2.53-4.91,1.68-1.23,3.87-1.84,6.56-1.84s5.24.75,7.64,2.24l-1.84,3.44c-1.9-1.19-3.97-1.78-6.19-1.78-1.17,0-2.12.2-2.85.6-.73.4-1.1,1-1.1,1.8,0,.72.38,1.24,1.14,1.57.53.25,1.27.48,2.22.7.95.22,1.79.44,2.52.66.73.22,1.44.47,2.13.74.69.28,1.43.66,2.22,1.16,1.58.99,2.37,2.54,2.37,4.64Z"/>
+            <path class="cls-3" d="M306.94.94h19.09l40.32,94.76h-21.64l-8.6-21.1h-39.78l-8.6,21.1h-21.1L306.94.94ZM328.71,56.32l-12.5-30.51-12.5,30.51h25Z"/>
+            <path class="cls-3" d="M359.36,1.61h22.85l24.6,66.26L431.4,1.61h22.31l-38.04,94.76h-18.28L359.36,1.61Z"/>
+            <path class="cls-3" d="M469.18,1.61h20.7v94.08h-20.7V1.61Z"/>
+            <path class="cls-3" d="M509.23,48.92v-.27c0-26.75,21.1-48.65,50.13-48.65s49.86,21.64,49.86,48.39v.27c0,26.75-21.1,48.65-50.13,48.65s-49.86-21.64-49.86-48.39ZM587.59,48.92v-.27c0-16.13-11.83-29.57-28.49-29.57s-28.23,13.17-28.23,29.3v.27c0,16.13,11.83,29.57,28.49,29.57s28.23-13.17,28.23-29.3Z"/>
+            <path class="cls-3" d="M627.65,1.61h19.09l44.08,57.93V1.61h20.43v94.08h-17.61l-45.56-59.81v59.81h-20.43V1.61Z"/>
+            <path class="cls-3" d="M734.78,1.61h20.7v94.08h-20.7V1.61Z"/>
+            <path class="cls-3" d="M774.83,48.92v-.27c0-26.75,20.16-48.65,49.06-48.65,17.74,0,28.36,5.91,37.1,14.52l-13.17,15.19c-7.26-6.59-14.65-10.62-24.06-10.62-15.86,0-27.28,13.17-27.28,29.3v.27c0,16.13,11.16,29.57,27.28,29.57,10.75,0,17.34-4.3,24.73-11.02l13.17,13.31c-9.68,10.35-20.43,16.8-38.57,16.8-27.69,0-48.25-21.37-48.25-48.39Z"/>
+            <path class="cls-4" d="M126.93,57.34h52.04c0,14.37-5.82,27.38-15.22,36.81l-36.81-36.81Z"/>
+            <path class="cls-4" d="M126.93,57.37h-52.04c0-14.37,5.82-27.38,15.22-36.81l36.81,36.81Z"/>
+            <path class="cls-2" d="M127.03,58.04v179.55c-49.58,0-94.49-20.07-127.03-52.53l72.57-72.57,54.46-54.46Z"/>
+            <path class="cls-4" d="M126.93,58.31V6.27c14.37,0,27.38,5.82,36.81,15.22l-36.81,36.81Z"/>
+            <path class="cls-3" d="M163.63,58.04v179.55c-49.58,0-94.49-20.07-127.03-52.53l72.57-72.57,54.46-54.46Z"/>
+            <line class="cls-1" x1="221.18" y1="5.12" x2="221.18" y2="238.75"/>
+            <line class="cls-1" x1="266.62" y1="188.05" x2="861.66" y2="188.05"/>
+            <g>
+              <path class="cls-2" d="M295.11,164.31c5.37,0,9.75-2.12,13.16-6.37l7,7.21c-5.55,6.25-12.1,9.38-19.64,9.38s-13.74-2.38-18.62-7.14c-4.88-4.76-7.31-10.77-7.31-18.03s2.49-13.31,7.46-18.16,11.05-7.28,18.23-7.28c8.03,0,14.75,3.06,20.16,9.17l-6.79,7.7c-3.45-4.29-7.75-6.44-12.88-6.44-4.11,0-7.62,1.34-10.54,4.03-2.92,2.68-4.38,6.3-4.38,10.85s1.38,8.2,4.13,10.96c2.75,2.75,6.09,4.13,10.01,4.13Z"/>
+              <path class="cls-2" d="M377.29,167.21c-4.95,4.83-11.04,7.25-18.27,7.25s-13.32-2.42-18.27-7.25-7.42-10.84-7.42-18.03,2.47-13.19,7.42-18.02,11.04-7.25,18.27-7.25,13.32,2.42,18.27,7.25,7.42,10.84,7.42,18.02-2.47,13.2-7.42,18.03ZM373.58,149.22c0-4.36-1.4-8.08-4.2-11.17-2.8-3.08-6.24-4.62-10.32-4.62s-7.53,1.54-10.33,4.62-4.2,6.8-4.2,11.17,1.4,8.07,4.2,11.13c2.8,3.06,6.24,4.58,10.33,4.58s7.52-1.53,10.32-4.58c2.8-3.06,4.2-6.77,4.2-11.13Z"/>
+              <path class="cls-2" d="M441.48,125.04h10.92v48.93h-10.92l-23.31-30.66v30.66h-10.92v-48.93h10.22l24.01,31.5v-31.5Z"/>
+              <path class="cls-2" d="M489.18,134.8c-1.05.86-1.58,2.01-1.58,3.43s.64,2.56,1.93,3.4c1.28.84,4.25,1.83,8.89,2.97,4.64,1.14,8.25,2.86,10.81,5.15,2.57,2.29,3.85,5.62,3.85,10.01s-1.65,7.95-4.94,10.67c-3.29,2.73-7.62,4.09-12.98,4.09-7.75,0-14.72-2.87-20.93-8.61l6.51-7.98c5.27,4.62,10.15,6.93,14.63,6.93,2.01,0,3.58-.43,4.72-1.29s1.71-2.03,1.71-3.5-.61-2.64-1.82-3.5c-1.21-.86-3.62-1.74-7.21-2.62-5.69-1.35-9.86-3.12-12.5-5.29-2.64-2.17-3.96-5.58-3.96-10.22s1.67-8.22,5-10.74c3.34-2.52,7.5-3.78,12.5-3.78,3.27,0,6.53.56,9.8,1.68,3.27,1.12,6.11,2.71,8.54,4.76l-5.53,7.98c-4.25-3.22-8.63-4.83-13.16-4.83-1.82,0-3.25.43-4.3,1.29Z"/>
+              <path class="cls-2" d="M548.64,161.33c1.82,2.26,4.27,3.39,7.35,3.39s5.52-1.13,7.31-3.39c1.8-2.26,2.7-5.36,2.7-9.28v-27.02h10.92v27.37c0,7.09-1.96,12.54-5.88,16.34-3.92,3.8-8.94,5.71-15.05,5.71s-11.14-1.91-15.08-5.74c-3.94-3.83-5.92-9.26-5.92-16.31v-27.37h10.92v27.02c0,3.92.91,7.01,2.73,9.28Z"/>
+              <path class="cls-2" d="M601.56,173.97v-48.93h10.92v39.2h20.86v9.73h-31.78Z"/>
+              <path class="cls-2" d="M671,134.49v39.48h-10.92v-39.48h-13.86v-9.45h38.64v9.45h-13.86Z"/>
+              <path class="cls-2" d="M706.14,125.04h10.92v48.93h-10.92v-48.93Z"/>
+              <path class="cls-2" d="M776.63,125.04h10.92v48.93h-10.92l-23.31-30.66v30.66h-10.92v-48.93h10.22l24.01,31.5v-31.5Z"/>
+              <path class="cls-2" d="M844.67,149.05h10.99v17.36c-4.85,5.41-11.57,8.12-20.16,8.12-7.19,0-13.22-2.38-18.09-7.14-4.88-4.76-7.32-10.77-7.32-18.03s2.49-13.31,7.46-18.16,10.97-7.28,17.99-7.28,13.12,2.31,18.3,6.93l-5.67,8.19c-2.19-1.91-4.21-3.23-6.05-3.96-1.84-.72-3.84-1.08-5.99-1.08-4.15,0-7.65,1.41-10.5,4.23-2.85,2.82-4.27,6.54-4.27,11.17s1.37,8.32,4.09,11.1c2.73,2.78,5.99,4.17,9.76,4.17s6.93-.72,9.45-2.17v-13.44Z"/>
+            </g>
+          </g>
+        </svg>
+          <p>Premium B2B talent sourcing, executive search, and strategic HR consulting frameworks serving global markets.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Enterprise Services</h4>
+          <ul>
+            <li><a href="#services" class="hover-active">Standard Recruitment</a></li>
+            <li><a href="#services" class="hover-active">Recruitment Process Outsourcing (RPO)</a></li>
+            <li><a href="#services" class="hover-active">On-Demand Sourcing Sprints</a></li>
+            <li><a href="#services" class="hover-active">Dedicated Partner Sourcing</a></li>
+            <li><a href="#services" class="hover-active">Strategic HR Consulting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Advisory Models</h4>
+          <ul>
+            <li><a href="#services" class="hover-active">Build & Transfer (BT)</a></li>
+            <li><a href="#services" class="hover-active">Build, Operate & Transfer (BOT)</a></li>
+            <li><a href="#services" class="hover-active">Build, Operate & Manage (BOM)</a></li>
+            <li><a href="#contact" class="hover-active">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+      <p>&copy; 2026 Avionic Consulting Solution (ACS). All Rights Reserved.</p>
+      
+      </div>
+    </div>
+  </footer>
+
+  <!-- -------------------------------------------------------------
+       MOTION DESIGN & INTERACTIVE LOGIC (GSAP & VANILLA JS)
+       ------------------------------------------------------------- -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // Initialize GSAP ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Explicitly set default active states to eliminate empty spaces on load
+      gsap.set("#group-recruitment", { display: "block", opacity: 1, y: 0 });
+      gsap.set("#group-strategic", { display: "none", opacity: 0, y: 0 });
+
+      /* ==========================================
+         1. OPTIMIZED CUSTOM MOUSE CURSOR EFFECT
+         ========================================== */
+      const cursor = document.getElementById("custom-cursor");
+      const cursorDot = document.getElementById("custom-cursor-dot");
+
+      if (cursor && cursorDot) {
+        const xSetCursor = gsap.quickSetter(cursor, "x", "px");
+        const ySetCursor = gsap.quickSetter(cursor, "y", "px");
+        const xSetDot = gsap.quickSetter(cursorDot, "x", "px");
+        const ySetDot = gsap.quickSetter(cursorDot, "y", "px");
+
+        let mouse = { x: 0, y: 0 };
+        window.addEventListener("mousemove", e => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          xSetDot(mouse.x);
+          ySetDot(mouse.y);
+        });
+
+        let cursorX = 0;
+        let cursorY = 0;
+
+        gsap.ticker.add(() => {
+          const dt = 1.0 - Math.pow(1.0 - 0.15, gsap.ticker.deltaRatio());
+          cursorX += (mouse.x - cursorX) * dt;
+          cursorY += (mouse.y - cursorY) * dt;
+          
+          xSetCursor(cursorX);
+          ySetCursor(cursorY);
+        });
+
+        // Hover expansions
+        document.querySelectorAll(".hover-active").forEach(item => {
+          item.addEventListener("mouseenter", () => cursor.classList.add("cursor-active"));
+          item.addEventListener("mouseleave", () => cursor.classList.remove("cursor-active"));
+        });
+
+        document.querySelectorAll(".hover-active-dark").forEach(item => {
+          item.addEventListener("mouseenter", () => {
+            cursor.classList.add("cursor-active-dark");
+            cursorDot.style.backgroundColor = "#faf9f6";
+          });
+          item.addEventListener("mouseleave", () => {
+            cursor.classList.remove("cursor-active-dark");
+            cursorDot.style.backgroundColor = "var(--color-gold)";
+          });
+        });
+      }
+
+      /* ==========================================
+         2. NAVIGATION CLICK SCROLLING & ACTIVE STATE SYNC
+         ========================================== */
+      const navLinks = document.querySelectorAll("#main-nav .nav-item, .mobile-nav-item");
+      const sections = document.querySelectorAll("section");
+
+      navLinks.forEach(link => {
+        link.addEventListener("click", e => {
+          e.preventDefault();
+          const targetId = link.getAttribute("data-target");
+          const targetSection = document.getElementById(targetId);
+          
+          if (targetSection) {
+            const headerOffset = 95;
+            const elementPosition = targetSection.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth"
+            });
+            
+            navLinks.forEach(l => l.classList.remove("active"));
+            link.classList.add("active");
+
+            const menuToggle = document.getElementById("menu-toggle");
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (menuToggle && menuToggle.classList.contains("open")) {
+              menuToggle.classList.remove("open");
+              mobileMenu.classList.remove("open");
+              mobileMenu.setAttribute("aria-hidden", "true");
+              document.body.style.overflow = "auto";
+            }
+          }
+        });
+      });
+
+      // ScrollSpy: Update active nav marker based on intersection
+      window.addEventListener("scroll", () => {
+        let currentSectionId = "hero";
+        sections.forEach(sec => {
+          const sectionTop = sec.offsetTop - 145; // Offset threshold
+          const sectionHeight = sec.clientHeight;
+          if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+            currentSectionId = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove("active");
+          if (link.getAttribute("data-target") === currentSectionId) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      /* ==========================================
+         3. MOBILE OVERLAY MENU CONTROLLER
+         ========================================== */
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      if (menuToggle && mobileMenu) {
+        const toggleMenuState = () => {
+          const isOpen = menuToggle.classList.contains("open");
+          menuToggle.classList.toggle("open");
+          mobileMenu.classList.toggle("open");
+          mobileMenu.setAttribute("aria-hidden", isOpen ? "true" : "false");
+          document.body.style.overflow = isOpen ? "auto" : "hidden";
+        };
+
+        menuToggle.addEventListener("click", toggleMenuState);
+        menuToggle.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleMenuState();
+          }
+        });
+      }
+
+      /* ==========================================
+         4. HERO NETWORK CONNECTION CANVAS
+         ========================================== */
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const canvasNodes = [];
+      const totalNodes = Math.min(60, Math.floor((width * height) / 22000));
+      const colors = ["#016fb9", "#e2c044", "#36453b"];
+
+      for (let i = 0; i < totalNodes; i++) {
+        canvasNodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          radius: Math.random() * 2 + 1.5,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      let mousePos = { x: null, y: null };
+      window.addEventListener("mousemove", e => {
+        mousePos.x = e.clientX;
+        mousePos.y = e.clientY;
+      });
+
+      window.addEventListener("mouseleave", () => {
+        mousePos.x = null;
+        mousePos.y = null;
+      });
+
+      function animateNetwork() {
+        ctx.clearRect(0, 0, width, height);
+
+        canvasNodes.forEach(node => {
+          node.x += node.vx;
+          node.y += node.vy;
+
+          if (node.x < 0 || node.x > width) node.vx *= -1;
+          if (node.y < 0 || node.y > height) node.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+          ctx.fillStyle = node.color;
+          ctx.fill();
+        });
+
+        for (let i = 0; i < canvasNodes.length; i++) {
+          const n1 = canvasNodes[i];
+          for (let j = i + 1; j < canvasNodes.length; j++) {
+            const n2 = canvasNodes[j];
+            const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
+            
+            if (dist < 120) {
+              const alpha = (1.0 - dist / 120) * 0.15;
+              ctx.beginPath();
+              ctx.moveTo(n1.x, n1.y);
+              ctx.lineTo(n2.x, n2.y);
+              ctx.strokeStyle = `rgba(167, 169, 172, ${alpha})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+
+          if (mousePos.x !== null) {
+            const mouseDist = Math.hypot(n1.x - mousePos.x, n1.y - mousePos.y);
+            if (mouseDist < 200) {
+              const alpha = (1.0 - mouseDist / 200) * 0.25;
+              ctx.beginPath();
+              ctx.moveTo(n1.x, n1.y);
+              ctx.lineTo(mousePos.x, mousePos.y);
+              ctx.strokeStyle = n1.color === "#016fb9" 
+                ? `rgba(1, 111, 185, ${alpha})` 
+                : n1.color === "#e2c044" 
+                  ? `rgba(226, 192, 68, ${alpha})` 
+                  : `rgba(54, 69, 59, ${alpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateNetwork);
+      }
+      animateNetwork();
+
+      /* ==========================================
+         5. REDESIGNED SERVICES SECTION DYNAMIC TABS
+         ========================================== */
+      const serviceSelectors = document.querySelectorAll(".selector-block");
+      const serviceGroups = document.querySelectorAll(".services-display-group");
+
+      serviceSelectors.forEach(selector => {
+        selector.addEventListener("click", () => {
+          const targetGroup = selector.getAttribute("data-group");
+          
+          serviceSelectors.forEach(s => {
+            s.classList.remove("active");
+            s.setAttribute("aria-selected", "false");
+          });
+          selector.classList.add("active");
+          selector.setAttribute("aria-selected", "true");
+
+          serviceGroups.forEach(group => {
+            if (group.classList.contains("active")) {
+              gsap.to(group, {
+                opacity: 0,
+                y: 15,
+                duration: 0.2,
+                onComplete: () => {
+                  group.classList.remove("active");
+                  group.style.display = "none";
+                  
+                  const newGroup = document.getElementById(`group-${targetGroup}`);
+                  newGroup.style.display = "block";
+                  newGroup.classList.add("active");
+                  gsap.fromTo(newGroup, 
+                    { opacity: 0, y: 15 },
+                    { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
+                  );
+                }
+              });
+            }
+          });
+        });
+      });
+
+      // Bind service links directly to form fields
+      document.querySelectorAll(".service-ref-link").forEach(link => {
+        link.addEventListener("click", () => {
+          const serviceVal = link.getAttribute("data-service-val");
+          const modelVal = link.getAttribute("data-model-val");
+          
+          const formServiceSelect = document.getElementById("form-service");
+          const formModelSelect = document.getElementById("form-model");
+
+          if (serviceVal && formServiceSelect) {
+            formServiceSelect.value = serviceVal;
+            formServiceSelect.classList.add("valid");
+          }
+          if (modelVal && formModelSelect) {
+            formModelSelect.value = modelVal;
+            formModelSelect.classList.add("valid");
+          }
+        });
+      });
+
+      /* ==========================================
+         6. TESTIMONIALS SLIDER
+         ========================================== */
+      const slides = document.querySelectorAll(".testimonial-slide");
+      const prevBtn = document.getElementById("prev-testimonial");
+      const nextBtn = document.getElementById("next-testimonial");
+      let activeIndex = 0;
+
+      if (slides.length && prevBtn && nextBtn) {
+        const showSlide = idx => {
+          slides.forEach(s => s.classList.remove("active"));
+          if (idx < 0) activeIndex = slides.length - 1;
+          else if (idx >= slides.length) activeIndex = 0;
+          else activeIndex = idx;
+
+          slides[activeIndex].classList.add("active");
+        };
+
+        prevBtn.addEventListener("click", () => showSlide(activeIndex - 1));
+        nextBtn.addEventListener("click", () => showSlide(activeIndex + 1));
+
+        setInterval(() => showSlide(activeIndex + 1), 8000);
+      }
+
+      /* ==========================================
+         7. ENTERPRISE B2B FORM CONTROLLER (Email Submission)
+         ========================================== */
+      const form = document.getElementById("enterprise-form");
+      const selectElements = form ? form.querySelectorAll("select") : [];
+      const loadingOverlay = document.getElementById("loading-overlay");
+      const successOverlay = document.getElementById("success-overlay");
+      const resetBtn = document.getElementById("reset-form-btn");
+
+      selectElements.forEach(select => {
+        select.addEventListener("change", () => {
+          if (select.value) {
+            select.classList.add("valid");
+          } else {
+            select.classList.remove("valid");
+          }
+        });
+      });
+
+      if (form && loadingOverlay && successOverlay) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          let isValid = true;
+
+          const nameInput = document.getElementById("form-name");
+          const groupName = document.getElementById("group-name");
+          if (!nameInput.value.trim()) {
+            groupName.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupName.classList.remove("invalid");
+          }
+
+          const emailInput = document.getElementById("form-email");
+          const groupEmail = document.getElementById("group-email");
+          if (!emailRegex.test(emailInput.value.trim())) {
+            groupEmail.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupEmail.classList.remove("invalid");
+          }
+
+          const phoneInput = document.getElementById("form-phone");
+          const groupPhone = document.getElementById("group-phone");
+          if (!phoneInput.value.trim()) {
+            groupPhone.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupPhone.classList.remove("invalid");
+          }
+
+          const companyInput = document.getElementById("form-company");
+          const groupCompany = document.getElementById("group-company");
+          if (!companyInput.value.trim()) {
+            groupCompany.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupCompany.classList.remove("invalid");
+          }
+
+          const serviceSelect = document.getElementById("form-service");
+          const groupService = document.getElementById("group-service");
+          if (!serviceSelect.value) {
+            groupService.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupService.classList.remove("invalid");
+          }
+
+          const modelSelect = document.getElementById("form-model");
+          const groupModel = document.getElementById("group-model");
+          if (!modelSelect.value) {
+            groupModel.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupModel.classList.remove("invalid");
+          }
+
+          const messageText = document.getElementById("form-message");
+          const groupMessage = document.getElementById("group-message");
+          if (!messageText.value.trim()) {
+            groupMessage.classList.add("invalid");
+            isValid = false;
+          } else {
+            groupMessage.classList.remove("invalid");
+          }
+
+          if (isValid) {
+            loadingOverlay.classList.add("active");
+            
+            // Construct and trigger native mailto handshake with all form entries
+            const subject = encodeURIComponent(`ACS B2B Mandate - ${companyInput.value.trim()}`);
+            const body = encodeURIComponent(
+              `Full Name: ${nameInput.value.trim()}\n` +
+              `Work Email: ${emailInput.value.trim()}\n` +
+              `Contact Number: ${phoneInput.value.trim()}\n` +
+              `Company Name: ${companyInput.value.trim()}\n` +
+              `Service Option: ${serviceSelect.value}\n` +
+              `Preferred Advisory Model: ${modelSelect.value}\n\n` +
+              `Requirements Details:\n${messageText.value.trim()}`
+            );
+            
+            setTimeout(() => {
+              loadingOverlay.classList.remove("active");
+              successOverlay.classList.add("active");
+              
+              // Direct email redirect
+              window.location.href = `mailto:hr@avionicconsulting.com?subject=${subject}&body=${body}`;
+              
+              form.reset();
+              selectElements.forEach(s => s.classList.remove("valid"));
+            }, 1500);
+          }
+        });
+
+        form.querySelectorAll("input, textarea").forEach(input => {
+          input.addEventListener("input", () => {
+            const group = input.parentElement;
+            if (group.classList.contains("invalid")) {
+              group.classList.remove("invalid");
+            }
+          });
+        });
+
+        selectElements.forEach(select => {
+          select.addEventListener("change", () => {
+            const group = select.parentElement;
+            if (group.classList.contains("invalid")) {
+              group.classList.remove("invalid");
+            }
+          });
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            successOverlay.classList.remove("active");
+          });
+        }
+      }
+
+      /* ==========================================
+         8. GSAP SCROLLTRIGGERS AND TIMELINES (OPTIMIZED FOR 60FPS)
+         ========================================== */
+      
+      // Hero Entrance Timeline
+      const heroTl = gsap.timeline();
+      heroTl.from(".logo-link", { duration: 0.8, opacity: 0, y: -15, ease: "power3.out" })
+            .from("nav a", { duration: 0.6, opacity: 0, y: -15, stagger: 0.08, ease: "power3.out" }, "-=0.6")
+            .from(".header-actions", { duration: 0.6, opacity: 0, y: -15, ease: "power3.out" }, "-=0.5")
+            .from(".hero-tag", { duration: 0.6, opacity: 0, y: 20, ease: "power3.out" }, "-=0.3")
+            .from(".hero-title", { duration: 0.8, opacity: 0, y: 20, ease: "power3.out" }, "-=0.5")
+            .from(".hero-desc", { duration: 0.8, opacity: 0, y: 20, ease: "power3.out" }, "-=0.7")
+            .from(".hero-actions", { duration: 0.8, opacity: 0, y: 20, ease: "power3.out" }, "-=0.7")
+            .from(".hero-logo-mark-widget", { duration: 1, opacity: 0, scale: 0.97, y: 30, ease: "power3.out" }, "-=0.8");
+
+      // Number counter scroll triggers
+      const numbers = document.querySelectorAll(".metric-number");
+      numbers.forEach(num => {
+        const target = parseInt(num.getAttribute("data-target"));
+        const valSpan = num.querySelector(".count-val");
+
+        ScrollTrigger.create({
+          trigger: num,
+          start: "top 88%",
+          once: true,
+          onEnter: () => {
+            let countObj = { val: 0 };
+            gsap.to(countObj, {
+              val: target,
+              duration: 1.5,
+              ease: "power2.out",
+              onUpdate: () => {
+                if (valSpan) {
+                  valSpan.textContent = Math.floor(countObj.val);
+                }
+              }
+            });
+          }
+        });
+      });
+
+      // Section Entrance Animations
+      const animateSections = [
+        { trigger: "#about", elements: ".about-editorial-image, .about-content" },
+        { trigger: "#services", elements: ".services-selection-board" },
+        { trigger: "#sectors", elements: ".sectors-grid .sector-card" },
+        { trigger: "#why-us", elements: ".why-us-grid .why-card" },
+        { trigger: "#testimonials", elements: ".testimonials-viewport" },
+        { trigger: "#contact", elements: ".contact-info-panel, .inquiry-form-container" }
+      ];
+
+      animateSections.forEach(sec => {
+        gsap.from(sec.elements, {
+          scrollTrigger: {
+            trigger: sec.trigger,
+            start: "top 80%",
+            toggleActions: "play none none none"
+          },
+          duration: 0.8,
+          opacity: 0,
+          y: 30,
+          stagger: 0.1,
+          ease: "power2.out",
+          clearProps: "all"
+        });
+      });
+
+      /* ==========================================
+         9. RESPONSIVE TIMELINE & FLOW PROGRESS MEDIA BUILD
+         ========================================== */
+      let mm = gsap.matchMedia();
+
+      // Desktop layout timelines
+      mm.add("(min-width: 900px)", () => {
+        
+        // Scroll-linked process timeline horizontal bar
+        gsap.to("#timeline-progress", {
+          scrollTrigger: {
+            trigger: ".process-timeline-outer",
+            start: "top 75%",
+            end: "bottom 35%",
+            scrub: true,
+          },
+          width: "100%",
+          ease: "none"
+        });
+
+        // Journey map spine vertical progress
+        gsap.to("#history-progress", {
+          scrollTrigger: {
+            trigger: ".history-timeline-container",
+            start: "top 25%",
+            end: "bottom 75%",
+            scrub: true,
+          },
+          height: "100%",
+          ease: "none"
+        });
+      });
+
+      // Mobile/Tablet layout timelines
+      mm.add("(max-width: 899px)", () => {
+        
+        // Scroll-linked process timeline vertical bar
+        gsap.to("#timeline-progress", {
+          scrollTrigger: {
+            trigger: ".process-timeline-outer",
+            start: "top 75%",
+            end: "bottom 35%",
+            scrub: true,
+          },
+          height: "100%",
+          ease: "none"
+        });
+
+        // Journey map spine vertical progress 
+        gsap.to("#history-progress", {
+          scrollTrigger: {
+            trigger: ".history-timeline-container",
+            start: "top 20%",
+            end: "bottom 80%",
+            scrub: true,
+          },
+          height: "100%",
+          ease: "none"
+        });
+      });
+
+      // Single triggers for activating timeline steps
+      const processNodes = document.querySelectorAll(".process-node");
+      processNodes.forEach(node => {
+        ScrollTrigger.create({
+          trigger: node,
+          start: "top 75%",
+          onEnter: () => node.classList.add("active"),
+          onLeaveBack: () => node.classList.remove("active")
+        });
+      });
+
+      const milestoneItems = document.querySelectorAll(".history-milestone-item");
+      milestoneItems.forEach(item => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: "top 80%",
+          onEnter: () => item.classList.add("active"),
+          onLeaveBack: () => item.classList.remove("active")
+        });
+      });
+
+    });
+  </script>
+</body>
+</html>
